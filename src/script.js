@@ -33,7 +33,7 @@ let currentSeconds = 0;
 let songCurrentIndex = 0;
 let currentSong;
 let isPlaying = false;
-let activePlaylist = "songs"; // "songs", "albumSongs", "recentlyPlayed"
+let activePlaylist = "songs";
 
 // play pause toggle
 btn.addEventListener("click", () => {
@@ -68,8 +68,6 @@ function startProgress() {
     if (currentSeconds >= totalSeconds) {
       clearInterval(interval);
       isPlaying = false;
-
-      // কোন playlist active সেটা দেখো
       const playlist =
         activePlaylist === "recentlyPlayed"
           ? recentlyPlayed
@@ -79,7 +77,6 @@ function startProgress() {
       const isLastSong = songCurrentIndex >= playlist.length - 1;
 
       if (isLastSong) {
-        // শেষ song, stop করো
         playIcon.classList.remove("hidden");
         pauseIcon.classList.add("hidden");
         currentSeconds = 0;
@@ -89,7 +86,6 @@ function startProgress() {
         return;
       }
 
-      // পরের song play করো
       songCurrentIndex += 1;
       currentSong = playlist[songCurrentIndex];
       updeteNowPlaying();
