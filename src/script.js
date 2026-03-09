@@ -18,6 +18,12 @@ const likeBtnSvg = document.getElementById("like-btn-svg");
 const greeting = document.getElementById("greeting");
 const btnBack = document.getElementById("btn-back");
 const btnForward = document.getElementById("btn-forward");
+const recommendedSection = document.getElementById("recommended-section");
+const recommendedFullView = document.getElementById("recommended-full-view");
+const btnShowAllRecommended = document.getElementById(
+  "btn-show-all-recommended",
+);
+const btnBackRecommended = document.getElementById("btn-back-recommended");
 const albumCard = document.querySelectorAll(".album-card");
 const songRow = document.querySelectorAll(".song-row");
 
@@ -277,3 +283,9 @@ btnForward.addEventListener("click", () => {
 
 // initial volume bar color
 volumeBar.style.setProperty("--volume", `${volumeBar.value}%`);
+
+// recommended section toggle
+btnShowAllRecommended.addEventListener("click", () => {
+  recommendedSection.classList.add("hidden");
+  recommendedFullView.classList.remove("hidden");
+});
