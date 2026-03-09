@@ -1,0 +1,1051 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link href="./output.css" rel="stylesheet" />
+    <script src="./script.js" defer></script>
+  </head>
+  <body class="h-screen flex flex-col select-none">
+    <!-- MAIN LAYOUT -->
+    <div class="flex flex-1 gap-2 p-2 overflow-hidden">
+      <!-- LEFT SIDEBAR -->
+      <aside class="w-64 flex flex-col gap-2 flex-shrink-0">
+        <!-- Nav -->
+        <div class="bg-[#121212] rounded-lg p-5">
+          <!-- Logo -->
+          <div class="flex items-center gap-2 mb-6">
+            <svg viewBox="0 0 167.5 167.5" class="w-8 h-8 fill-white">
+              <path
+                d="M83.75 0C37.5 0 0 37.5 0 83.75S37.5 167.5 83.75 167.5 167.5 130 167.5 83.75 130 0 83.75 0zm38.5 120.7c-1.5 2.5-4.7 3.3-7.2 1.8-19.7-12-44.5-14.7-73.7-8.1-2.8.6-5.6-1.1-6.2-3.9-.6-2.8 1.1-5.6 3.9-6.2 31.9-7.3 59.4-4.2 81.6 9.3 2.5 1.5 3.3 4.7 1.6 7.1zm10.3-22.8c-1.9 3.1-5.9 4-9 2.1-22.5-13.8-56.8-17.8-83.4-9.7-3.4 1-7.1-.9-8.1-4.4-1-3.4.9-7.1 4.4-8.1 30.4-9.2 68.2-4.7 94.1 11.1 3 1.9 4 5.9 2 9zm.9-23.7c-27-16-71.5-17.5-97.3-9.7-4.1 1.2-8.5-1.1-9.7-5.2-1.2-4.1 1.1-8.5 5.2-9.7 29.5-9 78.6-7.3 109.6 11.2 3.7 2.2 4.9 7 2.7 10.7-2.2 3.7-7 4.9-10.5 2.7z"
+              />
+            </svg>
+            <span class="text-white font-bold text-xl">Spotify</span>
+          </div>
+
+          <!-- Nav Links -->
+          <nav class="space-y-1">
+            <a
+              href="#"
+              class="sidebar-link flex items-center gap-4 px-2 py-2 rounded group cursor-pointer"
+            >
+              <svg
+                class="sidebar-icon w-6 h-6 text-white"
+                fill="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  d="M12.5 3.247a1 1 0 00-1 0L4 7.577V20h4.5v-6a1 1 0 011-1h5a1 1 0 011 1v6H20V7.577l-7.5-4.33zm-2-1.732a3 3 0 013 0l7.5 4.33A2 2 0 0122 7.577V21a1 1 0 01-1 1h-6.5a1 1 0 01-1-1v-6h-3v6a1 1 0 01-1 1H4a1 1 0 01-1-1V7.577a2 2 0 011-1.732l7.5-4.33z"
+                />
+              </svg>
+              <span class="text-white font-semibold text-sm">Home</span>
+            </a>
+            <a
+              href="#"
+              class="sidebar-link flex items-center gap-4 px-2 py-2 rounded group cursor-pointer"
+            >
+              <svg
+                class="sidebar-icon w-6 h-6 text-[#b3b3b3]"
+                fill="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  d="M10.533 1.279c-5.18 0-9.407 4.14-9.407 9.279s4.226 9.279 9.407 9.279c2.234 0 4.29-.77 5.907-2.058l4.353 4.353a1 1 0 101.414-1.414l-4.344-4.344a9.157 9.157 0 001.877-5.816c0-5.14-4.226-9.279-9.407-9.279zm-7.407 9.279c0-4.006 3.302-7.279 7.407-7.279s7.407 3.273 7.407 7.279-3.302 7.279-7.407 7.279-7.407-3.273-7.407-7.279z"
+                />
+              </svg>
+              <span class="text-[#b3b3b3] text-sm">Search</span>
+            </a>
+          </nav>
+        </div>
+
+        <!-- Library -->
+        <div
+          class="bg-[#121212] rounded-lg flex-1 overflow-hidden flex flex-col"
+        >
+          <div class="flex items-center justify-between px-4 py-3">
+            <button
+              class="flex items-center gap-2 text-[#b3b3b3] hover:text-white transition-colors"
+            >
+              <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                <path
+                  d="M3 22a1 1 0 01-1-1V3a1 1 0 012 0v18a1 1 0 01-1 1zM15.5 2.134A1 1 0 0015 3v18a1 1 0 001.5.866l7-4a1 1 0 000-1.732l-7-4a1 1 0 00-.5-.134zM6 3a1 1 0 00-1 1v16a1 1 0 001 1h7a1 1 0 001-1V4a1 1 0 00-1-1H6zm1 2h5v14H7V5z"
+                />
+              </svg>
+              <span class="font-semibold text-sm">Your Library</span>
+            </button>
+            <div class="flex gap-1">
+              <button
+                class="nav-btn p-1.5 rounded-full transition-colors"
+                title="Create playlist or folder"
+              >
+                <svg
+                  class="w-5 h-5 text-[#b3b3b3] hover:text-white"
+                  fill="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    d="M12 3a1 1 0 011 1v7h7a1 1 0 110 2h-7v7a1 1 0 11-2 0v-7H4a1 1 0 110-2h7V4a1 1 0 011-1z"
+                  />
+                </svg>
+              </button>
+              <button
+                class="nav-btn p-1.5 rounded-full transition-colors"
+                title="Show more"
+              >
+                <svg
+                  class="w-5 h-5 text-[#b3b3b3] hover:text-white"
+                  fill="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    d="M3 6a1 1 0 011-1h16a1 1 0 110 2H4a1 1 0 01-1-1zm0 6a1 1 0 011-1h16a1 1 0 110 2H4a1 1 0 01-1-1zm0 6a1 1 0 011-1h16a1 1 0 110 2H4a1 1 0 01-1-1z"
+                  />
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <!-- Filter Pills -->
+          <div class="flex gap-2 px-4 pb-3 overflow-x-auto">
+            <button
+              class="bg-white text-black text-xs font-semibold px-3 py-1 rounded-full whitespace-nowrap"
+            >
+              Playlists
+            </button>
+            <button
+              class="bg-[#2a2a2a] text-white text-xs font-semibold px-3 py-1 rounded-full whitespace-nowrap hover:bg-[#3a3a3a]"
+            >
+              Artists
+            </button>
+            <button
+              class="bg-[#2a2a2a] text-white text-xs font-semibold px-3 py-1 rounded-full whitespace-nowrap hover:bg-[#3a3a3a]"
+            >
+              Albums
+            </button>
+          </div>
+
+          <!-- Library List -->
+          <div class="flex-1 overflow-y-auto px-2 space-y-1 pb-2">
+            <!-- Create Playlist Card -->
+            <div class="bg-[#242424] rounded-lg p-4 mx-2 mb-3">
+              <p class="text-white font-bold text-sm mb-1">
+                Create your first playlist
+              </p>
+              <p class="text-[#b3b3b3] text-xs mb-3">
+                It's easy, we'll help you
+              </p>
+              <button
+                class="bg-white text-black text-xs font-bold px-4 py-2 rounded-full hover:scale-105 transition-transform"
+              >
+                Create playlist
+              </button>
+            </div>
+
+            <!-- Library Items -->
+            <div
+              class="library-item flex items-center gap-3 px-2 py-2 rounded-md cursor-pointer transition-colors"
+            >
+              <img
+                src="https://i.scdn.co/image/ab67706f00000003b0fe40a6e1692822812e8993"
+                class="w-10 h-10 rounded object-cover"
+                alt="Liked Songs"
+              />
+              <div>
+                <p class="text-white text-sm font-medium">Liked Songs</p>
+                <p class="text-[#b3b3b3] text-xs">Playlist • 248 songs</p>
+              </div>
+            </div>
+
+            <div
+              class="library-item flex items-center gap-3 px-2 py-2 rounded-md cursor-pointer transition-colors"
+            >
+              <img
+                src="https://i.scdn.co/image/ab67706f00000003e8e28219724c2423afa4d320"
+                class="w-10 h-10 rounded object-cover"
+                alt="My Playlist"
+              />
+              <div>
+                <p class="text-white text-sm font-medium">Chill Vibes</p>
+                <p class="text-[#b3b3b3] text-xs">Playlist • 34 songs</p>
+              </div>
+            </div>
+
+            <div
+              class="library-item flex items-center gap-3 px-2 py-2 rounded-md cursor-pointer transition-colors"
+            >
+              <img
+                src="https://i.scdn.co/image/ab6761610000e5eb006ff3c0136a71bfb9928d34"
+                class="w-10 h-10 rounded-full object-cover"
+                alt="Artist"
+              />
+              <div>
+                <p class="text-white text-sm font-medium">The Weeknd</p>
+                <p class="text-[#b3b3b3] text-xs">Artist</p>
+              </div>
+            </div>
+
+            <div
+              class="library-item flex items-center gap-3 px-2 py-2 rounded-md cursor-pointer transition-colors"
+            >
+              <img
+                src="https://i.scdn.co/image/ab67616d00001e02a048415db06a5b6fa7ec4e1a"
+                class="w-10 h-10 rounded object-cover"
+                alt="Album"
+              />
+              <div>
+                <p class="text-white text-sm font-medium">After Hours</p>
+                <p class="text-[#b3b3b3] text-xs">Album • The Weeknd</p>
+              </div>
+            </div>
+
+            <div
+              class="library-item flex items-center gap-3 px-2 py-2 rounded-md cursor-pointer transition-colors"
+            >
+              <img
+                src="https://i.scdn.co/image/ab67616d00001e028863bc11d2aa12b54f5aeb36"
+                class="w-10 h-10 rounded object-cover"
+                alt="Album"
+              />
+              <div>
+                <p class="text-white text-sm font-medium">÷ (Divide)</p>
+                <p class="text-[#b3b3b3] text-xs">Album • Ed Sheeran</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </aside>
+
+      <!-- MAIN CONTENT -->
+      <main
+        class="flex-1 bg-[#121212] rounded-lg overflow-y-auto relative"
+        id="main-content"
+      >
+        <!-- Gradient top bar -->
+        <div
+          class="sticky top-0 z-10 bg-gradient-to-b from-[#1a1a1a] to-transparent px-6 pt-4 pb-2 flex items-center justify-between"
+        >
+          <!-- Back/Forward -->
+          <div class="flex gap-2">
+            <button
+              class="nav-btn w-8 h-8 rounded-full bg-black/50 flex items-center justify-center transition-colors"
+              id="btn-back"
+            >
+              <svg
+                class="w-4 h-4 text-white"
+                fill="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  d="M15.957 2.793a1 1 0 010 1.414L8.164 12l7.793 7.793a1 1 0 11-1.414 1.414L5.336 12l9.207-9.207a1 1 0 011.414 0z"
+                />
+              </svg>
+            </button>
+            <button
+              class="nav-btn w-8 h-8 rounded-full bg-black/50 flex items-center justify-center transition-colors"
+              id="btn-forward"
+            >
+              <svg
+                class="w-4 h-4 text-white"
+                fill="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  d="M8.043 2.793a1 1 0 000 1.414L15.836 12l-7.793 7.793a1 1 0 101.414 1.414L18.664 12 9.457 2.793a1 1 0 00-1.414 0z"
+                />
+              </svg>
+            </button>
+          </div>
+
+          <!-- User -->
+          <div class="flex items-center gap-3">
+            <button
+              class="bg-[#121212] border border-[#333] text-white text-sm font-semibold px-5 py-1.5 rounded-full hover:bg-[#282828] transition-colors"
+            >
+              Log in
+            </button>
+            <button
+              class="bg-white text-black text-sm font-bold px-5 py-1.5 rounded-full hover:scale-105 transition-transform"
+            >
+              Sign up
+            </button>
+          </div>
+        </div>
+
+        <!-- Content body -->
+        <div class="px-6 pb-8">
+          <!-- Greeting -->
+          <h1 class="text-3xl font-bold text-white mb-6" id="greeting">
+            Good evening
+          </h1>
+
+          <!-- Quick Access Grid -->
+          <div class="grid grid-cols-3 gap-3 mb-8">
+            <div
+              class="bg-[#282828] hover:bg-[#3E3E3E] transition-colors rounded-md flex items-center gap-3 overflow-hidden cursor-pointer group"
+            >
+              <img
+                src="https://i.scdn.co/image/ab67706f00000003b0fe40a6e1692822812e8993"
+                class="w-14 h-14 object-cover flex-shrink-0"
+              />
+              <span class="text-white font-semibold text-sm pr-2"
+                >Liked Songs</span
+              >
+              <button
+                class="ml-auto mr-3 w-10 h-10 bg-[#1ed760] rounded-full flex items-center justify-center opacity-0 group-hover:opacity-100 shadow-lg transition-all translate-y-1 group-hover:translate-y-0 flex-shrink-0"
+              >
+                <svg
+                  class="w-5 h-5 text-black ml-0.5"
+                  fill="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    d="M7.05 3.606l13.49 7.788a.7.7 0 010 1.212L7.05 20.394A.7.7 0 016 19.788V4.212a.7.7 0 011.05-.606z"
+                  />
+                </svg>
+              </button>
+            </div>
+            <div
+              class="bg-[#282828] hover:bg-[#3E3E3E] transition-colors rounded-md flex items-center gap-3 overflow-hidden cursor-pointer group"
+            >
+              <img
+                src="https://i.scdn.co/image/ab67706f00000003e8e28219724c2423afa4d320"
+                class="w-14 h-14 object-cover flex-shrink-0"
+              />
+              <span class="text-white font-semibold text-sm pr-2"
+                >Chill Vibes</span
+              >
+              <button
+                class="ml-auto mr-3 w-10 h-10 bg-[#1ed760] rounded-full flex items-center justify-center opacity-0 group-hover:opacity-100 shadow-lg transition-all translate-y-1 group-hover:translate-y-0 flex-shrink-0"
+              >
+                <svg
+                  class="w-5 h-5 text-black ml-0.5"
+                  fill="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    d="M7.05 3.606l13.49 7.788a.7.7 0 010 1.212L7.05 20.394A.7.7 0 016 19.788V4.212a.7.7 0 011.05-.606z"
+                  />
+                </svg>
+              </button>
+            </div>
+            <div
+              class="bg-[#282828] hover:bg-[#3E3E3E] transition-colors rounded-md flex items-center gap-3 overflow-hidden cursor-pointer group"
+            >
+              <div
+                class="w-14 h-14 bg-gradient-to-br from-indigo-600 to-blue-800 flex items-center justify-center flex-shrink-0"
+              >
+                <svg
+                  class="w-8 h-8 text-white"
+                  fill="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    d="M12 3a9 9 0 110 18A9 9 0 0112 3zm0 2a7 7 0 100 14A7 7 0 0012 5zm0 2a5 5 0 110 10A5 5 0 0112 7zm0 2a3 3 0 100 6 3 3 0 000-6z"
+                  />
+                </svg>
+              </div>
+              <span class="text-white font-semibold text-sm pr-2"
+                >Daily Mix 1</span
+              >
+              <button
+                class="ml-auto mr-3 w-10 h-10 bg-[#1ed760] rounded-full flex items-center justify-center opacity-0 group-hover:opacity-100 shadow-lg transition-all translate-y-1 group-hover:translate-y-0 flex-shrink-0"
+              >
+                <svg
+                  class="w-5 h-5 text-black ml-0.5"
+                  fill="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    d="M7.05 3.606l13.49 7.788a.7.7 0 010 1.212L7.05 20.394A.7.7 0 016 19.788V4.212a.7.7 0 011.05-.606z"
+                  />
+                </svg>
+              </button>
+            </div>
+            <div
+              class="bg-[#282828] hover:bg-[#3E3E3E] transition-colors rounded-md flex items-center gap-3 overflow-hidden cursor-pointer group"
+            >
+              <div
+                class="w-14 h-14 bg-gradient-to-br from-pink-700 to-rose-900 flex items-center justify-center flex-shrink-0"
+              >
+                <svg
+                  class="w-8 h-8 text-white"
+                  fill="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    d="M12 21.593c-5.63-5.539-11-10.297-11-14.402 0-3.791 3.068-5.191 5.281-5.191 1.312 0 4.151.501 5.719 4.457 1.59-3.968 4.464-4.447 5.726-4.447 2.54 0 5.274 1.621 5.274 5.181 0 4.069-5.136 8.625-11 14.402z"
+                  />
+                </svg>
+              </div>
+              <span class="text-white font-semibold text-sm pr-2"
+                >Top Hits</span
+              >
+              <button
+                class="ml-auto mr-3 w-10 h-10 bg-[#1ed760] rounded-full flex items-center justify-center opacity-0 group-hover:opacity-100 shadow-lg transition-all translate-y-1 group-hover:translate-y-0 flex-shrink-0"
+              >
+                <svg
+                  class="w-5 h-5 text-black ml-0.5"
+                  fill="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    d="M7.05 3.606l13.49 7.788a.7.7 0 010 1.212L7.05 20.394A.7.7 0 016 19.788V4.212a.7.7 0 011.05-.606z"
+                  />
+                </svg>
+              </button>
+            </div>
+            <div
+              class="bg-[#282828] hover:bg-[#3E3E3E] transition-colors rounded-md flex items-center gap-3 overflow-hidden cursor-pointer group"
+            >
+              <img
+                src="https://i.scdn.co/image/ab67616d00001e02a048415db06a5b6fa7ec4e1a"
+                class="w-14 h-14 object-cover flex-shrink-0"
+              />
+              <span class="text-white font-semibold text-sm pr-2"
+                >After Hours</span
+              >
+              <button
+                class="ml-auto mr-3 w-10 h-10 bg-[#1ed760] rounded-full flex items-center justify-center opacity-0 group-hover:opacity-100 shadow-lg transition-all translate-y-1 group-hover:translate-y-0 flex-shrink-0"
+              >
+                <svg
+                  class="w-5 h-5 text-black ml-0.5"
+                  fill="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    d="M7.05 3.606l13.49 7.788a.7.7 0 010 1.212L7.05 20.394A.7.7 0 016 19.788V4.212a.7.7 0 011.05-.606z"
+                  />
+                </svg>
+              </button>
+            </div>
+            <div
+              class="bg-[#282828] hover:bg-[#3E3E3E] transition-colors rounded-md flex items-center gap-3 overflow-hidden cursor-pointer group"
+            >
+              <div
+                class="w-14 h-14 bg-gradient-to-br from-amber-600 to-orange-900 flex items-center justify-center flex-shrink-0"
+              >
+                <svg
+                  class="w-8 h-8 text-white"
+                  fill="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z"
+                  />
+                </svg>
+              </div>
+              <span class="text-white font-semibold text-sm pr-2"
+                >Release Radar</span
+              >
+              <button
+                class="ml-auto mr-3 w-10 h-10 bg-[#1ed760] rounded-full flex items-center justify-center opacity-0 group-hover:opacity-100 shadow-lg transition-all translate-y-1 group-hover:translate-y-0 flex-shrink-0"
+              >
+                <svg
+                  class="w-5 h-5 text-black ml-0.5"
+                  fill="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    d="M7.05 3.606l13.49 7.788a.7.7 0 010 1.212L7.05 20.394A.7.7 0 016 19.788V4.212a.7.7 0 011.05-.606z"
+                  />
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <!-- Recommended Section -->
+          <section class="mb-8">
+            <div class="flex items-center justify-between mb-4">
+              <h2 class="text-white font-bold text-2xl">
+                Recommended for today
+              </h2>
+              <a
+                href="#"
+                class="text-[#b3b3b3] text-sm font-semibold hover:text-white transition-colors hover:underline"
+                >Show all</a
+              >
+            </div>
+            <div class="grid grid-cols-5 gap-4">
+              <!-- Album Card -->
+              <div
+                class="album-card bg-[#181818] hover:bg-[#282828] transition-colors p-4 rounded-lg cursor-pointer relative"
+              >
+                <div class="relative mb-4">
+                  <img
+                    src="https://i.scdn.co/image/ab67616d00001e02a048415db06a5b6fa7ec4e1a"
+                    class="w-full aspect-square object-cover rounded-md shadow-xl"
+                  />
+                  <button
+                    class="album-play-btn absolute bottom-2 right-2 w-12 h-12 bg-[#1ed760] rounded-full flex items-center justify-center shadow-xl"
+                  >
+                    <svg
+                      class="w-6 h-6 text-black ml-0.5"
+                      fill="currentColor"
+                      viewBox="0 0 24 24"
+                    >
+                      <path
+                        d="M7.05 3.606l13.49 7.788a.7.7 0 010 1.212L7.05 20.394A.7.7 0 016 19.788V4.212a.7.7 0 011.05-.606z"
+                      />
+                    </svg>
+                  </button>
+                </div>
+                <p class="text-white font-semibold text-sm truncate">
+                  After Hours
+                </p>
+                <p class="text-[#b3b3b3] text-xs mt-1 truncate">The Weeknd</p>
+              </div>
+
+              <div
+                class="album-card bg-[#181818] hover:bg-[#282828] transition-colors p-4 rounded-lg cursor-pointer relative"
+              >
+                <div class="relative mb-4">
+                  <img
+                    src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTA20Aleqxn_MsyK1Ov66D0p6tEMuxd93x29g&s"
+                    class="w-full aspect-square object-cover rounded-md shadow-xl"
+                  />
+                  <button
+                    class="album-play-btn absolute bottom-2 right-2 w-12 h-12 bg-[#1ed760] rounded-full flex items-center justify-center shadow-xl"
+                  >
+                    <svg
+                      class="w-6 h-6 text-black ml-0.5"
+                      fill="currentColor"
+                      viewBox="0 0 24 24"
+                    >
+                      <path
+                        d="M7.05 3.606l13.49 7.788a.7.7 0 010 1.212L7.05 20.394A.7.7 0 016 19.788V4.212a.7.7 0 011.05-.606z"
+                      />
+                    </svg>
+                  </button>
+                </div>
+                <p class="text-white font-semibold text-sm truncate">
+                  ÷ (Divide)
+                </p>
+                <p class="text-[#b3b3b3] text-xs mt-1 truncate">Ed Sheeran</p>
+              </div>
+
+              <div
+                class="album-card bg-[#181818] hover:bg-[#282828] transition-colors p-4 rounded-lg cursor-pointer relative"
+              >
+                <div class="relative mb-4">
+                  <img
+                    src="https://i.scdn.co/image/ab67616d00001e028863bc11d2aa12b54f5aeb36"
+                    class="w-full aspect-square object-cover rounded-md shadow-xl"
+                  />
+                  <button
+                    class="album-play-btn absolute bottom-2 right-2 w-12 h-12 bg-[#1ed760] rounded-full flex items-center justify-center shadow-xl"
+                  >
+                    <svg
+                      class="w-6 h-6 text-black ml-0.5"
+                      fill="currentColor"
+                      viewBox="0 0 24 24"
+                    >
+                      <path
+                        d="M7.05 3.606l13.49 7.788a.7.7 0 010 1.212L7.05 20.394A.7.7 0 016 19.788V4.212a.7.7 0 011.05-.606z"
+                      />
+                    </svg>
+                  </button>
+                </div>
+                <p class="text-white font-semibold text-sm truncate">
+                  Blinding Lights
+                </p>
+                <p class="text-[#b3b3b3] text-xs mt-1 truncate">The Weeknd</p>
+              </div>
+
+              <div
+                class="album-card bg-[#181818] hover:bg-[#282828] transition-colors p-4 rounded-lg cursor-pointer relative"
+              >
+                <div class="relative mb-4">
+                  <img
+                    src="https://i1.sndcdn.com/artworks-5g5F8juYAFi7-0-t500x500.jpg"
+                    class="w-full aspect-square object-cover rounded-md shadow-xl bg-[#282828]"
+                  />
+                  <button
+                    class="album-play-btn absolute bottom-2 right-2 w-12 h-12 bg-[#1ed760] rounded-full flex items-center justify-center shadow-xl"
+                  >
+                    <svg
+                      class="w-6 h-6 text-black ml-0.5"
+                      fill="currentColor"
+                      viewBox="0 0 24 24"
+                    >
+                      <path
+                        d="M7.05 3.606l13.49 7.788a.7.7 0 010 1.212L7.05 20.394A.7.7 0 016 19.788V4.212a.7.7 0 011.05-.606z"
+                      />
+                    </svg>
+                  </button>
+                </div>
+                <p class="text-white font-semibold text-sm truncate">
+                  Midnight Rain
+                </p>
+                <p class="text-[#b3b3b3] text-xs mt-1 truncate">Taylor Swift</p>
+              </div>
+
+              <div
+                class="album-card bg-[#181818] hover:bg-[#282828] transition-colors p-4 rounded-lg cursor-pointer relative"
+              >
+                <div class="relative mb-4">
+                  <div
+                    class="w-full aspect-square bg-gradient-to-br from-violet-700 via-purple-800 to-indigo-900 rounded-md shadow-xl flex items-center justify-center"
+                  >
+                    <svg
+                      class="w-16 h-16 text-white/30"
+                      fill="currentColor"
+                      viewBox="0 0 24 24"
+                    >
+                      <path
+                        d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z"
+                      />
+                    </svg>
+                  </div>
+                  <button
+                    class="album-play-btn absolute bottom-2 right-2 w-12 h-12 bg-[#1ed760] rounded-full flex items-center justify-center shadow-xl"
+                  >
+                    <svg
+                      class="w-6 h-6 text-black ml-0.5"
+                      fill="currentColor"
+                      viewBox="0 0 24 24"
+                    >
+                      <path
+                        d="M7.05 3.606l13.49 7.788a.7.7 0 010 1.212L7.05 20.394A.7.7 0 016 19.788V4.212a.7.7 0 011.05-.606z"
+                      />
+                    </svg>
+                  </button>
+                </div>
+                <p class="text-white font-semibold text-sm truncate">
+                  Daily Mix 3
+                </p>
+                <p class="text-[#b3b3b3] text-xs mt-1 truncate">
+                  Doja Cat, SZA and more
+                </p>
+              </div>
+            </div>
+          </section>
+
+          <!-- Recently Played -->
+          <section>
+            <div class="flex items-center justify-between mb-4">
+              <h2 class="text-white font-bold text-2xl">Recently played</h2>
+              <a
+                href="#"
+                class="text-[#b3b3b3] text-sm font-semibold hover:text-white transition-colors hover:underline"
+                >Show all</a
+              >
+            </div>
+
+            <!-- Song List -->
+            <div class="w-full">
+              <!-- Table Header -->
+              <div
+                class="grid grid-cols-[24px_4fr_3fr_2fr_80px] gap-4 px-4 pb-2 border-b border-[#282828] mb-2"
+              >
+                <span class="text-[#b3b3b3] text-sm text-center">#</span>
+                <span
+                  class="text-[#b3b3b3] text-xs font-semibold uppercase tracking-wider"
+                  >Title</span
+                >
+                <span
+                  class="text-[#b3b3b3] text-xs font-semibold uppercase tracking-wider"
+                  >Album</span
+                >
+                <span
+                  class="text-[#b3b3b3] text-xs font-semibold uppercase tracking-wider"
+                  >Date added</span
+                >
+                <span
+                  class="text-[#b3b3b3] text-xs font-semibold uppercase tracking-wider text-right"
+                >
+                  <svg
+                    class="w-4 h-4 inline"
+                    fill="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      d="M12 5.7c-3.5 0-6.3 2.8-6.3 6.3s2.8 6.3 6.3 6.3 6.3-2.8 6.3-6.3-2.8-6.3-6.3-6.3zm0-1.7a8 8 0 100 16A8 8 0 0012 4zm.5 4v4.25l3.5 2.08-.75 1.23L11 13V8h1.5z"
+                    />
+                  </svg>
+                </span>
+              </div>
+
+              <!-- Rows -->
+              <div class="space-y-1">
+                <div
+                  class="song-row grid grid-cols-[24px_4fr_3fr_2fr_80px] gap-4 px-4 py-2 items-center group cursor-pointer"
+                >
+                  <span class="song-number text-[#b3b3b3] text-sm text-center"
+                    >1</span
+                  >
+                  <button
+                    class="play-btn hidden items-center justify-center text-white"
+                  >
+                    <svg
+                      class="w-4 h-4"
+                      fill="currentColor"
+                      viewBox="0 0 24 24"
+                    >
+                      <path
+                        d="M7.05 3.606l13.49 7.788a.7.7 0 010 1.212L7.05 20.394A.7.7 0 016 19.788V4.212a.7.7 0 011.05-.606z"
+                      />
+                    </svg>
+                  </button>
+                  <div class="flex items-center gap-3">
+                    <img
+                      src="https://i.scdn.co/image/ab67616d00001e028863bc11d2aa12b54f5aeb36"
+                      class="w-10 h-10 rounded object-cover"
+                    />
+                    <div>
+                      <p class="text-white text-sm font-medium">
+                        Blinding Lights
+                      </p>
+                      <p class="text-[#b3b3b3] text-xs">The Weeknd</p>
+                    </div>
+                  </div>
+                  <span class="text-[#b3b3b3] text-sm truncate"
+                    >After Hours</span
+                  >
+                  <span class="text-[#b3b3b3] text-sm">Mar 1, 2024</span>
+                  <span class="text-[#b3b3b3] text-sm text-right">3:20</span>
+                </div>
+
+                <div
+                  class="song-row grid grid-cols-[24px_4fr_3fr_2fr_80px] gap-4 px-4 py-2 items-center group cursor-pointer"
+                >
+                  <span class="song-number text-[#b3b3b3] text-sm text-center"
+                    >2</span
+                  >
+                  <button
+                    class="play-btn hidden items-center justify-center text-white"
+                  >
+                    <svg
+                      class="w-4 h-4"
+                      fill="currentColor"
+                      viewBox="0 0 24 24"
+                    >
+                      <path
+                        d="M7.05 3.606l13.49 7.788a.7.7 0 010 1.212L7.05 20.394A.7.7 0 016 19.788V4.212a.7.7 0 011.05-.606z"
+                      />
+                    </svg>
+                  </button>
+                  <div class="flex items-center gap-3">
+                    <img
+                      src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTA20Aleqxn_MsyK1Ov66D0p6tEMuxd93x29g&s"
+                      class="w-10 h-10 rounded object-cover"
+                    />
+                    <div>
+                      <p class="text-white text-sm font-medium">Shape of You</p>
+                      <p class="text-[#b3b3b3] text-xs">Ed Sheeran</p>
+                    </div>
+                  </div>
+                  <span class="text-[#b3b3b3] text-sm truncate"
+                    >÷ (Divide)</span
+                  >
+                  <span class="text-[#b3b3b3] text-sm">Feb 28, 2024</span>
+                  <span class="text-[#b3b3b3] text-sm text-right">3:54</span>
+                </div>
+
+                <div
+                  class="song-row grid grid-cols-[24px_4fr_3fr_2fr_80px] gap-4 px-4 py-2 items-center group cursor-pointer"
+                >
+                  <span class="song-number text-[#b3b3b3] text-sm text-center"
+                    >3</span
+                  >
+                  <button
+                    class="play-btn hidden items-center justify-center text-white"
+                  >
+                    <svg
+                      class="w-4 h-4"
+                      fill="currentColor"
+                      viewBox="0 0 24 24"
+                    >
+                      <path
+                        d="M7.05 3.606l13.49 7.788a.7.7 0 010 1.212L7.05 20.394A.7.7 0 016 19.788V4.212a.7.7 0 011.05-.606z"
+                      />
+                    </svg>
+                  </button>
+                  <div class="flex items-center gap-3">
+                    <img
+                      src="https://i.scdn.co/image/ab67616d00001e02b46f74097655d7f353caab14"
+                      class="w-10 h-10 rounded object-cover"
+                    />
+                    <div>
+                      <p class="text-white text-sm font-medium">As It Was</p>
+                      <p class="text-[#b3b3b3] text-xs">Harry Styles</p>
+                    </div>
+                  </div>
+                  <span class="text-[#b3b3b3] text-sm truncate"
+                    >Harry's House</span
+                  >
+                  <span class="text-[#b3b3b3] text-sm">Feb 25, 2024</span>
+                  <span class="text-[#b3b3b3] text-sm text-right">2:37</span>
+                </div>
+
+                <div
+                  class="song-row grid grid-cols-[24px_4fr_3fr_2fr_80px] gap-4 px-4 py-2 items-center group cursor-pointer"
+                >
+                  <span class="song-number text-[#b3b3b3] text-sm text-center"
+                    >4</span
+                  >
+                  <button
+                    class="play-btn hidden items-center justify-center text-white"
+                  >
+                    <svg
+                      class="w-4 h-4"
+                      fill="currentColor"
+                      viewBox="0 0 24 24"
+                    >
+                      <path
+                        d="M7.05 3.606l13.49 7.788a.7.7 0 010 1.212L7.05 20.394A.7.7 0 016 19.788V4.212a.7.7 0 011.05-.606z"
+                      />
+                    </svg>
+                  </button>
+                  <div class="flex items-center gap-3">
+                    <img
+                      src="https://i.scdn.co/image/ab67616d00001e0249d694203245f241a1bcaa72"
+                      class="w-10 h-10 rounded object-cover"
+                    />
+                    <div>
+                      <p class="text-white text-sm font-medium">Levitating</p>
+                      <p class="text-[#b3b3b3] text-xs">Dua Lipa</p>
+                    </div>
+                  </div>
+                  <span class="text-[#b3b3b3] text-sm truncate"
+                    >Future Nostalgia</span
+                  >
+                  <span class="text-[#b3b3b3] text-sm">Feb 20, 2024</span>
+                  <span class="text-[#b3b3b3] text-sm text-right">3:23</span>
+                </div>
+
+                <div
+                  class="song-row grid grid-cols-[24px_4fr_3fr_2fr_80px] gap-4 px-4 py-2 items-center group cursor-pointer"
+                >
+                  <span class="song-number text-[#b3b3b3] text-sm text-center"
+                    >5</span
+                  >
+                  <button
+                    class="play-btn hidden items-center justify-center text-white"
+                  >
+                    <svg
+                      class="w-4 h-4"
+                      fill="currentColor"
+                      viewBox="0 0 24 24"
+                    >
+                      <path
+                        d="M7.05 3.606l13.49 7.788a.7.7 0 010 1.212L7.05 20.394A.7.7 0 016 19.788V4.212a.7.7 0 011.05-.606z"
+                      />
+                    </svg>
+                  </button>
+                  <div class="flex items-center gap-3">
+                    <img
+                      src="https://i.scdn.co/image/ab67616d00001e02a91c10fe9472d9bd89802e5a"
+                      class="w-10 h-10 rounded object-cover"
+                    />
+                    <div>
+                      <p class="text-white text-sm font-medium">Bad Guy</p>
+                      <p class="text-[#b3b3b3] text-xs">Billie Eilish</p>
+                    </div>
+                  </div>
+                  <span class="text-[#b3b3b3] text-sm truncate"
+                    >When We All Fall Asleep</span
+                  >
+                  <span class="text-[#b3b3b3] text-sm">Feb 15, 2024</span>
+                  <span class="text-[#b3b3b3] text-sm text-right">3:14</span>
+                </div>
+              </div>
+            </div>
+          </section>
+        </div>
+      </main>
+    </div>
+
+    <!-- BOTTOM PLAYER -->
+    <footer
+      class="h-[90px] bg-[#181818] border-t border-[#282828] flex items-center px-4 gap-4 flex-shrink-0"
+    >
+      <!-- Now Playing Info -->
+      <div class="flex items-center gap-3 w-72 flex-shrink-0">
+        <img
+          src="https://i.scdn.co/image/ab67616d00001e02a048415db06a5b6fa7ec4e1a"
+          class="w-14 h-14 rounded object-cover"
+          id="now-playing-img"
+        />
+        <div class="flex-1 min-w-0">
+          <p
+            class="text-white text-sm font-medium truncate"
+            id="now-playing-title"
+          >
+            Blinding Lights
+          </p>
+          <p class="text-[#b3b3b3] text-xs truncate" id="now-playing-artist">
+            The Weeknd
+          </p>
+        </div>
+        <!-- Like btn -->
+        <button
+          class="ctrl-btn text-[#b3b3b3] hover:text-white transition-colors ml-2"
+          id="btn-like"
+        >
+          <svg
+            id="like-btn-svg"
+            class="w-4 h-4"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            viewBox="0 0 24 24"
+          >
+            <path
+              d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"
+            />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Controls -->
+      <div class="flex-1 flex flex-col items-center gap-2 max-w-2xl mx-auto">
+        <div class="flex items-center gap-5">
+          <!-- Shuffle -->
+          <button
+            class="ctrl-btn text-[#b3b3b3] hover:text-white transition-colors"
+            id="btn-shuffle"
+          >
+            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+              <path
+                d="M17.676 3.11a.5.5 0 01.854-.354l2.5 2.5a.5.5 0 010 .707l-2.5 2.5a.5.5 0 01-.854-.353V6.5h-.588c-.828 0-1.6.432-2.027 1.134L9.704 13.8A4.5 4.5 0 015.82 16H2v-2h3.82a2.5 2.5 0 002.154-1.256l5.757-6.166A4.5 4.5 0 0117.088 4.5h.588V3.11zm0 10.45v-1.5h-.588a4.5 4.5 0 00-2.79.965l-1.216 1.01 1.316 1.404 1.014-.842c.52-.43 1.179-.537 1.676-.537h.588v-1.5a.5.5 0 01.854-.354l2.5 2.5a.5.5 0 010 .707l-2.5 2.5a.5.5 0 01-.854-.354zM2 8h3.82a4.5 4.5 0 013.885 2.2l-1.357 1.452A2.5 2.5 0 005.82 10H2V8z"
+              />
+            </svg>
+          </button>
+          <!-- Previous -->
+          <button
+            class="ctrl-btn text-[#b3b3b3] hover:text-white transition-colors"
+            id="btn-prev"
+          >
+            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+              <path
+                d="M3.3 1a.7.7 0 01.7.7v8.81l10.113-9.36a.7.7 0 011.187.516v18.667a.7.7 0 01-1.187.516L4 11.49V20.3a.7.7 0 01-1.4 0V1.7a.7.7 0 01.7-.7z"
+              />
+            </svg>
+          </button>
+          <!-- Play/Pause -->
+          <button
+            class="w-10 h-10 bg-white rounded-full flex items-center justify-center hover:scale-105 transition-transform"
+            id="btn-play"
+          >
+            <svg
+              class="w-5 h-5 text-black ml-0.5"
+              fill="currentColor"
+              viewBox="0 0 24 24"
+              id="play-icon"
+            >
+              <path
+                d="M7.05 3.606l13.49 7.788a.7.7 0 010 1.212L7.05 20.394A.7.7 0 016 19.788V4.212a.7.7 0 011.05-.606z"
+              />
+            </svg>
+            <svg
+              class="w-5 h-5 text-black hidden"
+              fill="currentColor"
+              viewBox="0 0 24 24"
+              id="pause-icon"
+            >
+              <path
+                d="M5.7 3a.7.7 0 00-.7.7v16.6a.7.7 0 001.4 0V3.7A.7.7 0 005.7 3zm12.6 0a.7.7 0 00-.7.7v16.6a.7.7 0 001.4 0V3.7a.7.7 0 00-.7-.7z"
+              />
+            </svg>
+          </button>
+          <!-- Next -->
+          <button
+            class="ctrl-btn text-[#b3b3b3] hover:text-white transition-colors"
+            id="btn-next"
+          >
+            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+              <path
+                d="M20.7 1a.7.7 0 01.7.7V20.3a.7.7 0 01-1.4 0v-8.81L9.687 20.85A.7.7 0 018.5 20.333V1.667A.7.7 0 019.687.15L19.3 9.51V1.7a.7.7 0 01.7-.7z"
+              />
+            </svg>
+          </button>
+          <!-- Repeat -->
+          <button
+            class="ctrl-btn text-[#b3b3b3] hover:text-white transition-colors"
+            id="btn-repeat"
+          >
+            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+              <path
+                d="M17.5 1.833L21.167 5.5 17.5 9.167V6.5h-10A3.5 3.5 0 004 10v1.5H2V10a5.5 5.5 0 015.5-5.5h10V1.833zM6.5 14.833V17.5h10a3.5 3.5 0 003.5-3.5V12.5H22V14a5.5 5.5 0 01-5.5 5.5h-10v2.667L2.833 18.5 6.5 14.833z"
+              />
+            </svg>
+          </button>
+        </div>
+
+        <!-- Progress Bar -->
+        <div class="flex items-center gap-2 w-full">
+          <span class="text-[#b3b3b3] text-xs w-10 text-right" id="current-time"
+            >0:00</span
+          >
+          <div class="range-wrapper flex-1 flex items-center">
+            <input
+              type="range"
+              class="range-slider w-full"
+              min="0"
+              max="100"
+              value="0"
+              style="--val: 0%"
+              id="progress-bar"
+            />
+          </div>
+          <span class="text-[#b3b3b3] text-xs w-10" id="total-time">0:00</span>
+        </div>
+      </div>
+
+      <!-- Volume & Extra Controls -->
+      <div class="flex items-center gap-3 w-72 justify-end flex-shrink-0">
+        <!-- Queue -->
+        <button
+          class="ctrl-btn text-[#b3b3b3] hover:text-white transition-colors"
+        >
+          <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+            <path
+              d="M15 15H3v2h12v-2zm0-8H3v2h12V7zM3 13h18v-2H3v2zm0 8h18v-2H3v2zM3 3v2h18V3H3z"
+            />
+          </svg>
+        </button>
+        <!-- Volume -->
+        <button
+          class="ctrl-btn text-[#b3b3b3] hover:text-white transition-colors"
+          id="btn-volume"
+        >
+          <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+            <path
+              d="M12 3.75c.317 0 .604.18.752.463L17.13 12l-4.378 7.787a.857.857 0 01-1.504 0L6.87 12l4.378-7.787A.857.857 0 0112 3.75zM12 1a2.857 2.857 0 00-2.514 1.54L4.66 10.5H2a1 1 0 100 2h2.5l-3.5-1v3l3.5-1H4.66l4.826 7.96A2.857 2.857 0 0012 23a2.857 2.857 0 002.514-1.54L19.34 13.5H22a1 1 0 100-2h-2.66l4.826-7.96A2.857 2.857 0 0012 1z"
+            />
+          </svg>
+        </button>
+        <!-- Volume Slider -->
+        <div class="range-wrapper flex items-center w-28">
+          <input
+            type="range"
+            class="range-slider w-full"
+            min="0"
+            max="100"
+            value="0"
+            style="--val: 0%"
+            id="volume-bar"
+          />
+        </div>
+        <!-- Full Screen -->
+        <button
+          class="ctrl-btn text-[#b3b3b3] hover:text-white transition-colors"
+        >
+          <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+            <path
+              d="M3.5 3C2.672 3 2 3.672 2 4.5v3a1 1 0 002 0V5h2.5a1 1 0 000-2h-3zm15 0h-3a1 1 0 000 2H18v2.5a1 1 0 002 0v-3c0-.828-.672-1.5-1.5-1.5zM3 15.5a1 1 0 00-1 1v3C2 20.328 2.672 21 3.5 21h3a1 1 0 000-2H4v-2.5a1 1 0 00-1-1zm17 0a1 1 0 00-1 1V19h-2.5a1 1 0 000 2h3c.828 0 1.5-.672 1.5-1.5v-3a1 1 0 00-1-1z"
+            />
+          </svg>
+        </button>
+      </div>
+    </footer>
+
+    <!-- 
+  =============================
+  JS কোড লেখার জায়গা
+  =============================
+  এখানে তুমি নিজে JS লিখো:
+  - #btn-back, #btn-forward: browser history navigation
+  ==============================
+  --></body>
+</html>
