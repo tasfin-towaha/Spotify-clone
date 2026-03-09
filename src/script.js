@@ -30,15 +30,13 @@ const songRow = document.querySelectorAll(".song-row");
 let progress = 0;
 let currentSeconds = 0;
 let songCurrentIndex = 0;
-let rowSongIndex = 0;
-
+let currentSong;
 let isPlaying = false;
 
 // play pause toggle
 btn.addEventListener("click", () => {
   playIcon.classList.toggle("hidden");
   pauseIcon.classList.toggle("hidden");
-
   if (!isPlaying) {
     startProgress();
   } else {
@@ -55,16 +53,14 @@ function formatTime(seconds) {
   return `${min}:${sec}`;
 }
 
-// set total time
-
-// progress bar updete
+// progress bar update
 let interval;
 function startProgress() {
   if (isPlaying) return;
   isPlaying = true;
   clearInterval(interval);
 
-  const totalSeconds = songs[songCurrentIndex].duration;
+  const totalSeconds = currentSong.duration;
 
   interval = setInterval(() => {
     if (currentSeconds >= totalSeconds) {
@@ -73,6 +69,7 @@ function startProgress() {
       playIcon.classList.remove("hidden");
       pauseIcon.classList.add("hidden");
       songCurrentIndex = (songCurrentIndex + 1) % songs.length;
+      currentSong = songs[songCurrentIndex];
       updeteNowPlaying();
       pauseIcon.classList.remove("hidden");
       playIcon.classList.add("hidden");
@@ -83,7 +80,6 @@ function startProgress() {
       progress = (currentSeconds / totalSeconds) * 100;
       progressBar.value = progress;
       progressBar.style.setProperty("--progress", `${progress}%`);
-
       currentTime.textContent = formatTime(currentSeconds);
     }
   }, 1000);
@@ -97,8 +93,7 @@ function pauseProgress() {
 progressBar.addEventListener("input", () => {
   progress = Number(progressBar.value);
   progressBar.style.setProperty("--progress", `${progress}%`);
-
-  const totalSeconds = songs[songCurrentIndex].duration;
+  const totalSeconds = currentSong.duration;
   currentSeconds = (progress / 100) * totalSeconds;
   currentTime.textContent = formatTime(currentSeconds);
 });
@@ -119,10 +114,134 @@ btnRepeat.addEventListener("click", () => {
   btnRepeat.classList.toggle("text-[#b3b3b3]");
 });
 
-// prev and next button click
+// song rows array - HTML order অনুযায়ী
 const songs = [
   {
-    title: "Star boy",
+    title: "Blinding Lights",
+    artist: "The Weeknd",
+    img: "https://i.scdn.co/image/ab67616d00001e028863bc11d2aa12b54f5aeb36",
+    duration: 200,
+  },
+  {
+    title: "Shape of You",
+    artist: "Ed Sheeran",
+    img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTA20Aleqxn_MsyK1Ov66D0p6tEMuxd93x29g&s",
+    duration: 234,
+  },
+  {
+    title: "As It Was",
+    artist: "Harry Styles",
+    img: "https://i.scdn.co/image/ab67616d00001e02b46f74097655d7f353caab14",
+    duration: 157,
+  },
+  {
+    title: "Levitating",
+    artist: "Dua Lipa",
+    img: "https://i.scdn.co/image/ab67616d00001e0249d694203245f241a1bcaa72",
+    duration: 203,
+  },
+  {
+    title: "Bad Guy",
+    artist: "Billie Eilish",
+    img: "https://i.scdn.co/image/ab67616d00001e02a91c10fe9472d9bd89802e5a",
+    duration: 194,
+  },
+  {
+    title: "Save Your Tears",
+    artist: "The Weeknd",
+    img: "https://i.scdn.co/image/ab67616d00001e028863bc11d2aa12b54f5aeb36",
+    duration: 215,
+  },
+  {
+    title: "Perfect",
+    artist: "Ed Sheeran",
+    img: "https://i.pinimg.com/736x/9a/22/fb/9a22fbaa1c35182063a67cae7913175c.jpg",
+    duration: 263,
+  },
+  {
+    title: "Watermelon Sugar",
+    artist: "Harry Styles",
+    img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSjWc3FYI5HVzyExEr7gWtOnIExSAEiZsnp0g&s",
+    duration: 174,
+  },
+  {
+    title: "Don't Start Now",
+    artist: "Dua Lipa",
+    img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRwRvCz5iKATx4ZjSRjtf-XrZKNTYVG_Xo5Ww&s",
+    duration: 182,
+  },
+  {
+    title: "Therefore I Am",
+    artist: "Billie Eilish",
+    img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRPo_vNlEeyWvFUardgm0v9KBQq-HL7tCmoiA&s",
+    duration: 174,
+  },
+  {
+    title: "Anti-Hero",
+    artist: "Taylor Swift",
+    img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSVqDiG2UHWAFC-887kV7CZkLLmJuH-G_fa7w&s",
+    duration: 200,
+  },
+  {
+    title: "Starboy",
+    artist: "The Weeknd ft. Daft Punk",
+    img: "https://i.scdn.co/image/ab67616d00001e02a048415db06a5b6fa7ec4e1a",
+    duration: 230,
+  },
+  {
+    title: "Photograph",
+    artist: "Ed Sheeran",
+    img: "https://i.pinimg.com/474x/e8/c5/f3/e8c5f3d96ca51e603a567edc08c979c0.jpg",
+    duration: 259,
+  },
+  {
+    title: "Physical",
+    artist: "Dua Lipa",
+    img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRVIULqaAXpUOIPBYER5_04WsqU3FiwUHPFdg&s",
+    duration: 194,
+  },
+  {
+    title: "Adore You",
+    artist: "Harry Styles",
+    img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRgQTrWIBWC9J2mNl_z0KhTXsRY5BQ73mW8tg&s",
+    duration: 207,
+  },
+  {
+    title: "Happier Than Ever",
+    artist: "Billie Eilish",
+    img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQS8f13qDVlXyziuAcufCfhn-j3byS9QrsNEg&s",
+    duration: 245,
+  },
+  {
+    title: "Cruel Summer",
+    artist: "Taylor Swift",
+    img: "https://i1.sndcdn.com/artworks-5g5F8juYAFi7-0-t500x500.jpg",
+    duration: 178,
+  },
+  {
+    title: "Die For You",
+    artist: "The Weeknd",
+    img: "https://i.pinimg.com/1200x/f0/97/8e/f0978e6881b65393cff70ad3de07e547.jpg",
+    duration: 260,
+  },
+  {
+    title: "Castle on the Hill",
+    artist: "Ed Sheeran",
+    img: "https://i.pinimg.com/736x/4c/6d/da/4c6dda82d21d2ebaa5b253096fcba73e.jpg",
+    duration: 261,
+  },
+  {
+    title: "Break My Heart",
+    artist: "Dua Lipa",
+    img: "https://i.pinimg.com/736x/46/f2/8a/46f28ab142ad2ec6becc694c5e97ff23.jpg",
+    duration: 221,
+  },
+];
+
+// album cards array - HTML order অনুযায়ী
+const albumSongs = [
+  {
+    title: "Starboy",
     artist: "The Weeknd",
     img: "https://i.scdn.co/image/ab67616d00001e02a048415db06a5b6fa7ec4e1a",
     duration: 230,
@@ -131,28 +250,33 @@ const songs = [
     title: "Shape of You",
     artist: "Ed Sheeran",
     img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTA20Aleqxn_MsyK1Ov66D0p6tEMuxd93x29g&s",
-    duration: 254,
+    duration: 234,
   },
   {
     title: "Blinding Lights",
     artist: "The Weeknd",
     img: "https://i.scdn.co/image/ab67616d00001e028863bc11d2aa12b54f5aeb36",
-    duration: 195,
+    duration: 200,
   },
   {
     title: "Midnight Rain",
     artist: "Taylor Swift",
     img: "https://i1.sndcdn.com/artworks-5g5F8juYAFi7-0-t500x500.jpg",
-    duration: 180,
+    duration: 174,
+  },
+  {
+    title: "Daily Mix 3",
+    artist: "Doja Cat, SZA and more",
+    img: "https://i.scdn.co/image/ab67616d00001e0249d694203245f241a1bcaa72",
+    duration: 200,
   },
 ];
 
 function updeteNowPlaying() {
-  const song = songs[songCurrentIndex];
+  const song = currentSong;
   nowPlayingImg.src = song.img;
   nowPlayingArtist.textContent = song.artist;
   nowPlayingTitle.textContent = song.title;
-
   currentSeconds = 0;
   clearInterval(interval);
   isPlaying = false;
@@ -164,88 +288,40 @@ function updeteNowPlaying() {
 
 btnNext.addEventListener("click", () => {
   songCurrentIndex = (songCurrentIndex + 1) % songs.length;
+  currentSong = songs[songCurrentIndex];
   updeteNowPlaying();
 });
 
 btnPrev.addEventListener("click", () => {
   songCurrentIndex = (songCurrentIndex - 1 + songs.length) % songs.length;
+  currentSong = songs[songCurrentIndex];
   updeteNowPlaying();
 });
 
+currentSong = songs[0];
 updeteNowPlaying();
 
 // album card click
 albumCard.forEach((card, index) => {
   card.addEventListener("click", (e) => {
     e.preventDefault();
-    songCurrentIndex = index;
-    if (!e.target.classList.contains("albumCard")) {
-      playIcon.classList.add("hidden");
-      pauseIcon.classList.remove("hidden");
-    }
+    currentSong = albumSongs[index];
+    playIcon.classList.add("hidden");
+    pauseIcon.classList.remove("hidden");
     updeteNowPlaying();
     startProgress();
   });
 });
 
 // song row click
-const rowSongs = [
-  {
-    title: "Blinding Lights",
-    artist: "The Weeknd",
-    img: "https://i.scdn.co/image/ab67616d00001e028863bc11d2aa12b54f5aeb36",
-    duration: 195,
-  },
-  {
-    title: "Shape of You",
-    artist: "Ed Sheeran",
-    img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTA20Aleqxn_MsyK1Ov66D0p6tEMuxd93x29g&s",
-    duration: 254,
-  },
-  {
-    title: "As It Was",
-    artist: "Harry Styles",
-    img: "https://i.scdn.co/image/ab67616d00001e02b46f74097655d7f353caab14",
-    duration: 142,
-  },
-  {
-    title: "Levitating",
-    artist: "Dua Lipa",
-    img: "https://i.scdn.co/image/ab67616d00001e0249d694203245f241a1bcaa72",
-    duration: 193,
-  },
-  {
-    title: "Bad Guy",
-    artist: "Billie Eilish",
-    img: "https://i.scdn.co/image/ab67616d00001e02a91c10fe9472d9bd89802e5a",
-    duration: 188,
-  },
-];
-
-function updateNowPlayingFromRow() {
-  const songRow = rowSongs[rowSongIndex];
-  nowPlayingImg.src = songRow.img;
-  nowPlayingArtist.textContent = songRow.artist;
-  nowPlayingTitle.textContent = songRow.title;
-
-  currentSeconds = 0;
-  clearInterval(interval);
-  isPlaying = false;
-  totalTime.textContent = formatTime(songRow.duration);
-  currentTime.textContent = "0:00";
-  progressBar.value = 0;
-  progressBar.style.setProperty("--progress", `0%`);
-}
-
 songRow.forEach((row, index) => {
   row.addEventListener("click", (e) => {
     e.preventDefault();
-    rowSongIndex = index;
-    if (!e.target.classList.contains("songRow")) {
-      playIcon.classList.add("hidden");
-      pauseIcon.classList.remove("hidden");
-    }
-    updateNowPlayingFromRow();
+    songCurrentIndex = index % songs.length;
+    currentSong = songs[songCurrentIndex];
+    playIcon.classList.add("hidden");
+    pauseIcon.classList.remove("hidden");
+    updeteNowPlaying();
     startProgress();
   });
 });
@@ -259,7 +335,6 @@ likeBtn.addEventListener("click", () => {
 // greeting based on time
 function updeteGreeting() {
   const hour = new Date().getHours();
-
   if (hour >= 5 && hour < 12) {
     greeting.innerHTML = "Good morning";
   } else if (hour >= 12 && hour < 17) {
