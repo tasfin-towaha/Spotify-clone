@@ -289,3 +289,8 @@ btnShowAllRecommended.addEventListener("click", () => {
   recommendedSection.classList.add("hidden");
   recommendedFullView.classList.remove("hidden");
 });
+
+btnBackRecommended.addEventListener("click", () => {
+  recommendedFullView.classList.add("hidden");
+  recommendedSection.classList.remove("hidden");
+});
