@@ -629,25 +629,52 @@
                 id="btn-back-recommended"
                 class="w-8 h-8 rounded-full bg-[#282828] hover:bg-[#3E3E3E] flex items-center justify-center transition-colors flex-shrink-0"
               >
-                <svg class="w-4 h-4 text-white" fill="currentColor" viewBox="0 0 24 24">
-                  <path d="M15.957 2.793a1 1 0 010 1.414L8.164 12l7.793 7.793a1 1 0 11-1.414 1.414L5.336 12l9.207-9.207a1 1 0 011.414 0z"/>
+                <svg
+                  class="w-4 h-4 text-white"
+                  fill="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    d="M15.957 2.793a1 1 0 010 1.414L8.164 12l7.793 7.793a1 1 0 11-1.414 1.414L5.336 12l9.207-9.207a1 1 0 011.414 0z"
+                  />
                 </svg>
               </button>
               <div>
-                <h2 class="text-white font-bold text-2xl">Recommended for today</h2>
+                <h2 class="text-white font-bold text-2xl">
+                  Recommended for today
+                </h2>
                 <p class="text-[#b3b3b3] text-sm mt-0.5">20 songs</p>
               </div>
             </div>
 
             <!-- Table Header -->
-            <div class="grid grid-cols-[24px_4fr_3fr_2fr_80px] gap-4 px-4 pb-3 border-b border-[#282828] mb-2">
+            <div
+              class="grid grid-cols-[24px_4fr_3fr_2fr_80px] gap-4 px-4 pb-3 border-b border-[#282828] mb-2"
+            >
               <span class="text-[#b3b3b3] text-sm text-center">#</span>
-              <span class="text-[#b3b3b3] text-xs font-semibold uppercase tracking-wider">Title</span>
-              <span class="text-[#b3b3b3] text-xs font-semibold uppercase tracking-wider">Album</span>
-              <span class="text-[#b3b3b3] text-xs font-semibold uppercase tracking-wider">Date added</span>
-              <span class="text-[#b3b3b3] text-xs font-semibold uppercase tracking-wider text-right">
-                <svg class="w-4 h-4 inline" fill="currentColor" viewBox="0 0 24 24">
-                  <path d="M12 5.7c-3.5 0-6.3 2.8-6.3 6.3s2.8 6.3 6.3 6.3 6.3-2.8 6.3-6.3-2.8-6.3-6.3-6.3zm0-1.7a8 8 0 100 16A8 8 0 0012 4zm.5 4v4.25l3.5 2.08-.75 1.23L11 13V8h1.5z"/>
+              <span
+                class="text-[#b3b3b3] text-xs font-semibold uppercase tracking-wider"
+                >Title</span
+              >
+              <span
+                class="text-[#b3b3b3] text-xs font-semibold uppercase tracking-wider"
+                >Album</span
+              >
+              <span
+                class="text-[#b3b3b3] text-xs font-semibold uppercase tracking-wider"
+                >Date added</span
+              >
+              <span
+                class="text-[#b3b3b3] text-xs font-semibold uppercase tracking-wider text-right"
+              >
+                <svg
+                  class="w-4 h-4 inline"
+                  fill="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    d="M12 5.7c-3.5 0-6.3 2.8-6.3 6.3s2.8 6.3 6.3 6.3 6.3-2.8 6.3-6.3-2.8-6.3-6.3-6.3zm0-1.7a8 8 0 100 16A8 8 0 0012 4zm.5 4v4.25l3.5 2.08-.75 1.23L11 13V8h1.5z"
+                  />
                 </svg>
               </span>
             </div>
@@ -655,242 +682,634 @@
             <!-- Song Rows -->
             <div class="space-y-1">
               <!-- Row 1 -->
-              <div class="song-row grid grid-cols-[24px_4fr_3fr_2fr_80px] gap-4 px-4 py-2 items-center group cursor-pointer">
-                <span class="song-number text-[#b3b3b3] text-sm text-center">1</span>
-                <button class="play-btn hidden items-center justify-center text-white"><svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M7.05 3.606l13.49 7.788a.7.7 0 010 1.212L7.05 20.394A.7.7 0 016 19.788V4.212a.7.7 0 011.05-.606z"/></svg></button>
+              <div
+                class="song-row grid grid-cols-[24px_4fr_3fr_2fr_80px] gap-4 px-4 py-2 items-center group cursor-pointer"
+              >
+                <span class="song-number text-[#b3b3b3] text-sm text-center"
+                  >1</span
+                >
+                <button
+                  class="play-btn hidden items-center justify-center text-white"
+                >
+                  <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+                    <path
+                      d="M7.05 3.606l13.49 7.788a.7.7 0 010 1.212L7.05 20.394A.7.7 0 016 19.788V4.212a.7.7 0 011.05-.606z"
+                    />
+                  </svg>
+                </button>
                 <div class="flex items-center gap-3">
-                  <img src="https://i.scdn.co/image/ab67616d00001e028863bc11d2aa12b54f5aeb36" class="w-10 h-10 rounded object-cover"/>
-                  <div><p class="text-white text-sm font-medium">Blinding Lights</p><p class="text-[#b3b3b3] text-xs">The Weeknd</p></div>
+                  <img
+                    src="https://i.scdn.co/image/ab67616d00001e028863bc11d2aa12b54f5aeb36"
+                    class="w-10 h-10 rounded object-cover"
+                  />
+                  <div>
+                    <p class="text-white text-sm font-medium">
+                      Blinding Lights
+                    </p>
+                    <p class="text-[#b3b3b3] text-xs">The Weeknd</p>
+                  </div>
                 </div>
                 <span class="text-[#b3b3b3] text-sm truncate">After Hours</span>
                 <span class="text-[#b3b3b3] text-sm">Mar 1, 2024</span>
                 <span class="text-[#b3b3b3] text-sm text-right">3:20</span>
               </div>
               <!-- Row 2 -->
-              <div class="song-row grid grid-cols-[24px_4fr_3fr_2fr_80px] gap-4 px-4 py-2 items-center group cursor-pointer">
-                <span class="song-number text-[#b3b3b3] text-sm text-center">2</span>
-                <button class="play-btn hidden items-center justify-center text-white"><svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M7.05 3.606l13.49 7.788a.7.7 0 010 1.212L7.05 20.394A.7.7 0 016 19.788V4.212a.7.7 0 011.05-.606z"/></svg></button>
+              <div
+                class="song-row grid grid-cols-[24px_4fr_3fr_2fr_80px] gap-4 px-4 py-2 items-center group cursor-pointer"
+              >
+                <span class="song-number text-[#b3b3b3] text-sm text-center"
+                  >2</span
+                >
+                <button
+                  class="play-btn hidden items-center justify-center text-white"
+                >
+                  <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+                    <path
+                      d="M7.05 3.606l13.49 7.788a.7.7 0 010 1.212L7.05 20.394A.7.7 0 016 19.788V4.212a.7.7 0 011.05-.606z"
+                    />
+                  </svg>
+                </button>
                 <div class="flex items-center gap-3">
-                  <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTA20Aleqxn_MsyK1Ov66D0p6tEMuxd93x29g&s" class="w-10 h-10 rounded object-cover"/>
-                  <div><p class="text-white text-sm font-medium">Shape of You</p><p class="text-[#b3b3b3] text-xs">Ed Sheeran</p></div>
+                  <img
+                    src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTA20Aleqxn_MsyK1Ov66D0p6tEMuxd93x29g&s"
+                    class="w-10 h-10 rounded object-cover"
+                  />
+                  <div>
+                    <p class="text-white text-sm font-medium">Shape of You</p>
+                    <p class="text-[#b3b3b3] text-xs">Ed Sheeran</p>
+                  </div>
                 </div>
                 <span class="text-[#b3b3b3] text-sm truncate">÷ (Divide)</span>
                 <span class="text-[#b3b3b3] text-sm">Feb 28, 2024</span>
                 <span class="text-[#b3b3b3] text-sm text-right">3:54</span>
               </div>
               <!-- Row 3 -->
-              <div class="song-row grid grid-cols-[24px_4fr_3fr_2fr_80px] gap-4 px-4 py-2 items-center group cursor-pointer">
-                <span class="song-number text-[#b3b3b3] text-sm text-center">3</span>
-                <button class="play-btn hidden items-center justify-center text-white"><svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M7.05 3.606l13.49 7.788a.7.7 0 010 1.212L7.05 20.394A.7.7 0 016 19.788V4.212a.7.7 0 011.05-.606z"/></svg></button>
+              <div
+                class="song-row grid grid-cols-[24px_4fr_3fr_2fr_80px] gap-4 px-4 py-2 items-center group cursor-pointer"
+              >
+                <span class="song-number text-[#b3b3b3] text-sm text-center"
+                  >3</span
+                >
+                <button
+                  class="play-btn hidden items-center justify-center text-white"
+                >
+                  <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+                    <path
+                      d="M7.05 3.606l13.49 7.788a.7.7 0 010 1.212L7.05 20.394A.7.7 0 016 19.788V4.212a.7.7 0 011.05-.606z"
+                    />
+                  </svg>
+                </button>
                 <div class="flex items-center gap-3">
-                  <img src="https://i.scdn.co/image/ab67616d00001e02b46f74097655d7f353caab14" class="w-10 h-10 rounded object-cover"/>
-                  <div><p class="text-white text-sm font-medium">As It Was</p><p class="text-[#b3b3b3] text-xs">Harry Styles</p></div>
+                  <img
+                    src="https://i.scdn.co/image/ab67616d00001e02b46f74097655d7f353caab14"
+                    class="w-10 h-10 rounded object-cover"
+                  />
+                  <div>
+                    <p class="text-white text-sm font-medium">As It Was</p>
+                    <p class="text-[#b3b3b3] text-xs">Harry Styles</p>
+                  </div>
                 </div>
-                <span class="text-[#b3b3b3] text-sm truncate">Harry's House</span>
+                <span class="text-[#b3b3b3] text-sm truncate"
+                  >Harry's House</span
+                >
                 <span class="text-[#b3b3b3] text-sm">Feb 25, 2024</span>
                 <span class="text-[#b3b3b3] text-sm text-right">2:37</span>
               </div>
               <!-- Row 4 -->
-              <div class="song-row grid grid-cols-[24px_4fr_3fr_2fr_80px] gap-4 px-4 py-2 items-center group cursor-pointer">
-                <span class="song-number text-[#b3b3b3] text-sm text-center">4</span>
-                <button class="play-btn hidden items-center justify-center text-white"><svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M7.05 3.606l13.49 7.788a.7.7 0 010 1.212L7.05 20.394A.7.7 0 016 19.788V4.212a.7.7 0 011.05-.606z"/></svg></button>
+              <div
+                class="song-row grid grid-cols-[24px_4fr_3fr_2fr_80px] gap-4 px-4 py-2 items-center group cursor-pointer"
+              >
+                <span class="song-number text-[#b3b3b3] text-sm text-center"
+                  >4</span
+                >
+                <button
+                  class="play-btn hidden items-center justify-center text-white"
+                >
+                  <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+                    <path
+                      d="M7.05 3.606l13.49 7.788a.7.7 0 010 1.212L7.05 20.394A.7.7 0 016 19.788V4.212a.7.7 0 011.05-.606z"
+                    />
+                  </svg>
+                </button>
                 <div class="flex items-center gap-3">
-                  <img src="https://i.scdn.co/image/ab67616d00001e0249d694203245f241a1bcaa72" class="w-10 h-10 rounded object-cover"/>
-                  <div><p class="text-white text-sm font-medium">Levitating</p><p class="text-[#b3b3b3] text-xs">Dua Lipa</p></div>
+                  <img
+                    src="https://i.scdn.co/image/ab67616d00001e0249d694203245f241a1bcaa72"
+                    class="w-10 h-10 rounded object-cover"
+                  />
+                  <div>
+                    <p class="text-white text-sm font-medium">Levitating</p>
+                    <p class="text-[#b3b3b3] text-xs">Dua Lipa</p>
+                  </div>
                 </div>
-                <span class="text-[#b3b3b3] text-sm truncate">Future Nostalgia</span>
+                <span class="text-[#b3b3b3] text-sm truncate"
+                  >Future Nostalgia</span
+                >
                 <span class="text-[#b3b3b3] text-sm">Feb 20, 2024</span>
                 <span class="text-[#b3b3b3] text-sm text-right">3:23</span>
               </div>
               <!-- Row 5 -->
-              <div class="song-row grid grid-cols-[24px_4fr_3fr_2fr_80px] gap-4 px-4 py-2 items-center group cursor-pointer">
-                <span class="song-number text-[#b3b3b3] text-sm text-center">5</span>
-                <button class="play-btn hidden items-center justify-center text-white"><svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M7.05 3.606l13.49 7.788a.7.7 0 010 1.212L7.05 20.394A.7.7 0 016 19.788V4.212a.7.7 0 011.05-.606z"/></svg></button>
+              <div
+                class="song-row grid grid-cols-[24px_4fr_3fr_2fr_80px] gap-4 px-4 py-2 items-center group cursor-pointer"
+              >
+                <span class="song-number text-[#b3b3b3] text-sm text-center"
+                  >5</span
+                >
+                <button
+                  class="play-btn hidden items-center justify-center text-white"
+                >
+                  <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+                    <path
+                      d="M7.05 3.606l13.49 7.788a.7.7 0 010 1.212L7.05 20.394A.7.7 0 016 19.788V4.212a.7.7 0 011.05-.606z"
+                    />
+                  </svg>
+                </button>
                 <div class="flex items-center gap-3">
-                  <img src="https://i.scdn.co/image/ab67616d00001e02a91c10fe9472d9bd89802e5a" class="w-10 h-10 rounded object-cover"/>
-                  <div><p class="text-white text-sm font-medium">Bad Guy</p><p class="text-[#b3b3b3] text-xs">Billie Eilish</p></div>
+                  <img
+                    src="https://i.scdn.co/image/ab67616d00001e02a91c10fe9472d9bd89802e5a"
+                    class="w-10 h-10 rounded object-cover"
+                  />
+                  <div>
+                    <p class="text-white text-sm font-medium">Bad Guy</p>
+                    <p class="text-[#b3b3b3] text-xs">Billie Eilish</p>
+                  </div>
                 </div>
-                <span class="text-[#b3b3b3] text-sm truncate">When We All Fall Asleep</span>
+                <span class="text-[#b3b3b3] text-sm truncate"
+                  >When We All Fall Asleep</span
+                >
                 <span class="text-[#b3b3b3] text-sm">Feb 15, 2024</span>
                 <span class="text-[#b3b3b3] text-sm text-right">3:14</span>
               </div>
               <!-- Row 6 -->
-              <div class="song-row grid grid-cols-[24px_4fr_3fr_2fr_80px] gap-4 px-4 py-2 items-center group cursor-pointer">
-                <span class="song-number text-[#b3b3b3] text-sm text-center">6</span>
-                <button class="play-btn hidden items-center justify-center text-white"><svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M7.05 3.606l13.49 7.788a.7.7 0 010 1.212L7.05 20.394A.7.7 0 016 19.788V4.212a.7.7 0 011.05-.606z"/></svg></button>
+              <div
+                class="song-row grid grid-cols-[24px_4fr_3fr_2fr_80px] gap-4 px-4 py-2 items-center group cursor-pointer"
+              >
+                <span class="song-number text-[#b3b3b3] text-sm text-center"
+                  >6</span
+                >
+                <button
+                  class="play-btn hidden items-center justify-center text-white"
+                >
+                  <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+                    <path
+                      d="M7.05 3.606l13.49 7.788a.7.7 0 010 1.212L7.05 20.394A.7.7 0 016 19.788V4.212a.7.7 0 011.05-.606z"
+                    />
+                  </svg>
+                </button>
                 <div class="flex items-center gap-3">
-                  <img src="https://cdn.dribbble.com/userupload/30911927/file/original-692b6caa42cba4add9c7cba0d88ec7be.png" class="w-10 h-10 rounded object-cover"/>
-                  <div><p class="text-white text-sm font-medium">Save Your Tears</p><p class="text-[#b3b3b3] text-xs">The Weeknd</p></div>
+                  <img
+                    src="https://cdn.dribbble.com/userupload/30911927/file/original-692b6caa42cba4add9c7cba0d88ec7be.png"
+                    class="w-10 h-10 rounded object-cover"
+                  />
+                  <div>
+                    <p class="text-white text-sm font-medium">
+                      Save Your Tears
+                    </p>
+                    <p class="text-[#b3b3b3] text-xs">The Weeknd</p>
+                  </div>
                 </div>
                 <span class="text-[#b3b3b3] text-sm truncate">After Hours</span>
                 <span class="text-[#b3b3b3] text-sm">Feb 12, 2024</span>
                 <span class="text-[#b3b3b3] text-sm text-right">3:35</span>
               </div>
               <!-- Row 7 -->
-              <div class="song-row grid grid-cols-[24px_4fr_3fr_2fr_80px] gap-4 px-4 py-2 items-center group cursor-pointer">
-                <span class="song-number text-[#b3b3b3] text-sm text-center">7</span>
-                <button class="play-btn hidden items-center justify-center text-white"><svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M7.05 3.606l13.49 7.788a.7.7 0 010 1.212L7.05 20.394A.7.7 0 016 19.788V4.212a.7.7 0 011.05-.606z"/></svg></button>
+              <div
+                class="song-row grid grid-cols-[24px_4fr_3fr_2fr_80px] gap-4 px-4 py-2 items-center group cursor-pointer"
+              >
+                <span class="song-number text-[#b3b3b3] text-sm text-center"
+                  >7</span
+                >
+                <button
+                  class="play-btn hidden items-center justify-center text-white"
+                >
+                  <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+                    <path
+                      d="M7.05 3.606l13.49 7.788a.7.7 0 010 1.212L7.05 20.394A.7.7 0 016 19.788V4.212a.7.7 0 011.05-.606z"
+                    />
+                  </svg>
+                </button>
                 <div class="flex items-center gap-3">
-                  <img src="https://i.pinimg.com/736x/9a/22/fb/9a22fbaa1c35182063a67cae7913175c.jpg" class="w-10 h-10 rounded object-cover"/>
-                  <div><p class="text-white text-sm font-medium">Perfect</p><p class="text-[#b3b3b3] text-xs">Ed Sheeran</p></div>
+                  <img
+                    src="https://i.pinimg.com/736x/9a/22/fb/9a22fbaa1c35182063a67cae7913175c.jpg"
+                    class="w-10 h-10 rounded object-cover"
+                  />
+                  <div>
+                    <p class="text-white text-sm font-medium">Perfect</p>
+                    <p class="text-[#b3b3b3] text-xs">Ed Sheeran</p>
+                  </div>
                 </div>
                 <span class="text-[#b3b3b3] text-sm truncate">÷ (Divide)</span>
                 <span class="text-[#b3b3b3] text-sm">Feb 10, 2024</span>
                 <span class="text-[#b3b3b3] text-sm text-right">4:23</span>
               </div>
               <!-- Row 8 -->
-              <div class="song-row grid grid-cols-[24px_4fr_3fr_2fr_80px] gap-4 px-4 py-2 items-center group cursor-pointer">
-                <span class="song-number text-[#b3b3b3] text-sm text-center">8</span>
-                <button class="play-btn hidden items-center justify-center text-white"><svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M7.05 3.606l13.49 7.788a.7.7 0 010 1.212L7.05 20.394A.7.7 0 016 19.788V4.212a.7.7 0 011.05-.606z"/></svg></button>
+              <div
+                class="song-row grid grid-cols-[24px_4fr_3fr_2fr_80px] gap-4 px-4 py-2 items-center group cursor-pointer"
+              >
+                <span class="song-number text-[#b3b3b3] text-sm text-center"
+                  >8</span
+                >
+                <button
+                  class="play-btn hidden items-center justify-center text-white"
+                >
+                  <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+                    <path
+                      d="M7.05 3.606l13.49 7.788a.7.7 0 010 1.212L7.05 20.394A.7.7 0 016 19.788V4.212a.7.7 0 011.05-.606z"
+                    />
+                  </svg>
+                </button>
                 <div class="flex items-center gap-3">
-                  <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSjWc3FYI5HVzyExEr7gWtOnIExSAEiZsnp0g&s" class="w-10 h-10 rounded object-cover"/>
-                  <div><p class="text-white text-sm font-medium">Watermelon Sugar</p><p class="text-[#b3b3b3] text-xs">Harry Styles</p></div>
+                  <img
+                    src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSjWc3FYI5HVzyExEr7gWtOnIExSAEiZsnp0g&s"
+                    class="w-10 h-10 rounded object-cover"
+                  />
+                  <div>
+                    <p class="text-white text-sm font-medium">
+                      Watermelon Sugar
+                    </p>
+                    <p class="text-[#b3b3b3] text-xs">Harry Styles</p>
+                  </div>
                 </div>
                 <span class="text-[#b3b3b3] text-sm truncate">Fine Line</span>
                 <span class="text-[#b3b3b3] text-sm">Feb 8, 2024</span>
                 <span class="text-[#b3b3b3] text-sm text-right">2:54</span>
               </div>
               <!-- Row 9 -->
-              <div class="song-row grid grid-cols-[24px_4fr_3fr_2fr_80px] gap-4 px-4 py-2 items-center group cursor-pointer">
-                <span class="song-number text-[#b3b3b3] text-sm text-center">9</span>
-                <button class="play-btn hidden items-center justify-center text-white"><svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M7.05 3.606l13.49 7.788a.7.7 0 010 1.212L7.05 20.394A.7.7 0 016 19.788V4.212a.7.7 0 011.05-.606z"/></svg></button>
+              <div
+                class="song-row grid grid-cols-[24px_4fr_3fr_2fr_80px] gap-4 px-4 py-2 items-center group cursor-pointer"
+              >
+                <span class="song-number text-[#b3b3b3] text-sm text-center"
+                  >9</span
+                >
+                <button
+                  class="play-btn hidden items-center justify-center text-white"
+                >
+                  <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+                    <path
+                      d="M7.05 3.606l13.49 7.788a.7.7 0 010 1.212L7.05 20.394A.7.7 0 016 19.788V4.212a.7.7 0 011.05-.606z"
+                    />
+                  </svg>
+                </button>
                 <div class="flex items-center gap-3">
-                  <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRwRvCz5iKATx4ZjSRjtf-XrZKNTYVG_Xo5Ww&s" class="w-10 h-10 rounded object-cover"/>
-                  <div><p class="text-white text-sm font-medium">Don't Start Now</p><p class="text-[#b3b3b3] text-xs">Dua Lipa</p></div>
+                  <img
+                    src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRwRvCz5iKATx4ZjSRjtf-XrZKNTYVG_Xo5Ww&s"
+                    class="w-10 h-10 rounded object-cover"
+                  />
+                  <div>
+                    <p class="text-white text-sm font-medium">
+                      Don't Start Now
+                    </p>
+                    <p class="text-[#b3b3b3] text-xs">Dua Lipa</p>
+                  </div>
                 </div>
-                <span class="text-[#b3b3b3] text-sm truncate">Future Nostalgia</span>
+                <span class="text-[#b3b3b3] text-sm truncate"
+                  >Future Nostalgia</span
+                >
                 <span class="text-[#b3b3b3] text-sm">Feb 5, 2024</span>
                 <span class="text-[#b3b3b3] text-sm text-right">3:02</span>
               </div>
               <!-- Row 10 -->
-              <div class="song-row grid grid-cols-[24px_4fr_3fr_2fr_80px] gap-4 px-4 py-2 items-center group cursor-pointer">
-                <span class="song-number text-[#b3b3b3] text-sm text-center">10</span>
-                <button class="play-btn hidden items-center justify-center text-white"><svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M7.05 3.606l13.49 7.788a.7.7 0 010 1.212L7.05 20.394A.7.7 0 016 19.788V4.212a.7.7 0 011.05-.606z"/></svg></button>
+              <div
+                class="song-row grid grid-cols-[24px_4fr_3fr_2fr_80px] gap-4 px-4 py-2 items-center group cursor-pointer"
+              >
+                <span class="song-number text-[#b3b3b3] text-sm text-center"
+                  >10</span
+                >
+                <button
+                  class="play-btn hidden items-center justify-center text-white"
+                >
+                  <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+                    <path
+                      d="M7.05 3.606l13.49 7.788a.7.7 0 010 1.212L7.05 20.394A.7.7 0 016 19.788V4.212a.7.7 0 011.05-.606z"
+                    />
+                  </svg>
+                </button>
                 <div class="flex items-center gap-3">
-                  <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRPo_vNlEeyWvFUardgm0v9KBQq-HL7tCmoiA&s" class="w-10 h-10 rounded object-cover"/>
-                  <div><p class="text-white text-sm font-medium">Therefore I Am</p><p class="text-[#b3b3b3] text-xs">Billie Eilish</p></div>
+                  <img
+                    src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRPo_vNlEeyWvFUardgm0v9KBQq-HL7tCmoiA&s"
+                    class="w-10 h-10 rounded object-cover"
+                  />
+                  <div>
+                    <p class="text-white text-sm font-medium">Therefore I Am</p>
+                    <p class="text-[#b3b3b3] text-xs">Billie Eilish</p>
+                  </div>
                 </div>
-                <span class="text-[#b3b3b3] text-sm truncate">Happier Than Ever</span>
+                <span class="text-[#b3b3b3] text-sm truncate"
+                  >Happier Than Ever</span
+                >
                 <span class="text-[#b3b3b3] text-sm">Feb 1, 2024</span>
                 <span class="text-[#b3b3b3] text-sm text-right">2:54</span>
               </div>
               <!-- Row 11 -->
-              <div class="song-row grid grid-cols-[24px_4fr_3fr_2fr_80px] gap-4 px-4 py-2 items-center group cursor-pointer">
-                <span class="song-number text-[#b3b3b3] text-sm text-center">11</span>
-                <button class="play-btn hidden items-center justify-center text-white"><svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M7.05 3.606l13.49 7.788a.7.7 0 010 1.212L7.05 20.394A.7.7 0 016 19.788V4.212a.7.7 0 011.05-.606z"/></svg></button>
+              <div
+                class="song-row grid grid-cols-[24px_4fr_3fr_2fr_80px] gap-4 px-4 py-2 items-center group cursor-pointer"
+              >
+                <span class="song-number text-[#b3b3b3] text-sm text-center"
+                  >11</span
+                >
+                <button
+                  class="play-btn hidden items-center justify-center text-white"
+                >
+                  <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+                    <path
+                      d="M7.05 3.606l13.49 7.788a.7.7 0 010 1.212L7.05 20.394A.7.7 0 016 19.788V4.212a.7.7 0 011.05-.606z"
+                    />
+                  </svg>
+                </button>
                 <div class="flex items-center gap-3">
-                  <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSVqDiG2UHWAFC-887kV7CZkLLmJuH-G_fa7w&s" class="w-10 h-10 rounded object-cover bg-[#282828]"/>
-                  <div><p class="text-white text-sm font-medium">Anti-Hero</p><p class="text-[#b3b3b3] text-xs">Taylor Swift</p></div>
+                  <img
+                    src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSVqDiG2UHWAFC-887kV7CZkLLmJuH-G_fa7w&s"
+                    class="w-10 h-10 rounded object-cover bg-[#282828]"
+                  />
+                  <div>
+                    <p class="text-white text-sm font-medium">Anti-Hero</p>
+                    <p class="text-[#b3b3b3] text-xs">Taylor Swift</p>
+                  </div>
                 </div>
                 <span class="text-[#b3b3b3] text-sm truncate">Midnights</span>
                 <span class="text-[#b3b3b3] text-sm">Jan 28, 2024</span>
                 <span class="text-[#b3b3b3] text-sm text-right">3:20</span>
               </div>
               <!-- Row 12 -->
-              <div class="song-row grid grid-cols-[24px_4fr_3fr_2fr_80px] gap-4 px-4 py-2 items-center group cursor-pointer">
-                <span class="song-number text-[#b3b3b3] text-sm text-center">12</span>
-                <button class="play-btn hidden items-center justify-center text-white"><svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M7.05 3.606l13.49 7.788a.7.7 0 010 1.212L7.05 20.394A.7.7 0 016 19.788V4.212a.7.7 0 011.05-.606z"/></svg></button>
+              <div
+                class="song-row grid grid-cols-[24px_4fr_3fr_2fr_80px] gap-4 px-4 py-2 items-center group cursor-pointer"
+              >
+                <span class="song-number text-[#b3b3b3] text-sm text-center"
+                  >12</span
+                >
+                <button
+                  class="play-btn hidden items-center justify-center text-white"
+                >
+                  <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+                    <path
+                      d="M7.05 3.606l13.49 7.788a.7.7 0 010 1.212L7.05 20.394A.7.7 0 016 19.788V4.212a.7.7 0 011.05-.606z"
+                    />
+                  </svg>
+                </button>
                 <div class="flex items-center gap-3">
-                  <img src="https://i.scdn.co/image/ab67616d00001e02a048415db06a5b6fa7ec4e1a" class="w-10 h-10 rounded object-cover"/>
-                  <div><p class="text-white text-sm font-medium">Starboy</p><p class="text-[#b3b3b3] text-xs">The Weeknd ft. Daft Punk</p></div>
+                  <img
+                    src="https://i.scdn.co/image/ab67616d00001e02a048415db06a5b6fa7ec4e1a"
+                    class="w-10 h-10 rounded object-cover"
+                  />
+                  <div>
+                    <p class="text-white text-sm font-medium">Starboy</p>
+                    <p class="text-[#b3b3b3] text-xs">
+                      The Weeknd ft. Daft Punk
+                    </p>
+                  </div>
                 </div>
                 <span class="text-[#b3b3b3] text-sm truncate">Starboy</span>
                 <span class="text-[#b3b3b3] text-sm">Jan 25, 2024</span>
                 <span class="text-[#b3b3b3] text-sm text-right">3:50</span>
               </div>
               <!-- Row 13 -->
-              <div class="song-row grid grid-cols-[24px_4fr_3fr_2fr_80px] gap-4 px-4 py-2 items-center group cursor-pointer">
-                <span class="song-number text-[#b3b3b3] text-sm text-center">13</span>
-                <button class="play-btn hidden items-center justify-center text-white"><svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M7.05 3.606l13.49 7.788a.7.7 0 010 1.212L7.05 20.394A.7.7 0 016 19.788V4.212a.7.7 0 011.05-.606z"/></svg></button>
+              <div
+                class="song-row grid grid-cols-[24px_4fr_3fr_2fr_80px] gap-4 px-4 py-2 items-center group cursor-pointer"
+              >
+                <span class="song-number text-[#b3b3b3] text-sm text-center"
+                  >13</span
+                >
+                <button
+                  class="play-btn hidden items-center justify-center text-white"
+                >
+                  <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+                    <path
+                      d="M7.05 3.606l13.49 7.788a.7.7 0 010 1.212L7.05 20.394A.7.7 0 016 19.788V4.212a.7.7 0 011.05-.606z"
+                    />
+                  </svg>
+                </button>
                 <div class="flex items-center gap-3">
-                  <img src="https://i.pinimg.com/474x/e8/c5/f3/e8c5f3d96ca51e603a567edc08c979c0.jpg" class="w-10 h-10 rounded object-cover"/>
-                  <div><p class="text-white text-sm font-medium">Photograph</p><p class="text-[#b3b3b3] text-xs">Ed Sheeran</p></div>
+                  <img
+                    src="https://i.pinimg.com/474x/e8/c5/f3/e8c5f3d96ca51e603a567edc08c979c0.jpg"
+                    class="w-10 h-10 rounded object-cover"
+                  />
+                  <div>
+                    <p class="text-white text-sm font-medium">Photograph</p>
+                    <p class="text-[#b3b3b3] text-xs">Ed Sheeran</p>
+                  </div>
                 </div>
-                <span class="text-[#b3b3b3] text-sm truncate">X (Multiply)</span>
+                <span class="text-[#b3b3b3] text-sm truncate"
+                  >X (Multiply)</span
+                >
                 <span class="text-[#b3b3b3] text-sm">Jan 22, 2024</span>
                 <span class="text-[#b3b3b3] text-sm text-right">4:19</span>
               </div>
               <!-- Row 14 -->
-              <div class="song-row grid grid-cols-[24px_4fr_3fr_2fr_80px] gap-4 px-4 py-2 items-center group cursor-pointer">
-                <span class="song-number text-[#b3b3b3] text-sm text-center">14</span>
-                <button class="play-btn hidden items-center justify-center text-white"><svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M7.05 3.606l13.49 7.788a.7.7 0 010 1.212L7.05 20.394A.7.7 0 016 19.788V4.212a.7.7 0 011.05-.606z"/></svg></button>
+              <div
+                class="song-row grid grid-cols-[24px_4fr_3fr_2fr_80px] gap-4 px-4 py-2 items-center group cursor-pointer"
+              >
+                <span class="song-number text-[#b3b3b3] text-sm text-center"
+                  >14</span
+                >
+                <button
+                  class="play-btn hidden items-center justify-center text-white"
+                >
+                  <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+                    <path
+                      d="M7.05 3.606l13.49 7.788a.7.7 0 010 1.212L7.05 20.394A.7.7 0 016 19.788V4.212a.7.7 0 011.05-.606z"
+                    />
+                  </svg>
+                </button>
                 <div class="flex items-center gap-3">
-                  <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRVIULqaAXpUOIPBYER5_04WsqU3FiwUHPFdg&s" class="w-10 h-10 rounded object-cover"/>
-                  <div><p class="text-white text-sm font-medium">Physical</p><p class="text-[#b3b3b3] text-xs">Dua Lipa</p></div>
+                  <img
+                    src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRVIULqaAXpUOIPBYER5_04WsqU3FiwUHPFdg&s"
+                    class="w-10 h-10 rounded object-cover"
+                  />
+                  <div>
+                    <p class="text-white text-sm font-medium">Physical</p>
+                    <p class="text-[#b3b3b3] text-xs">Dua Lipa</p>
+                  </div>
                 </div>
-                <span class="text-[#b3b3b3] text-sm truncate">Future Nostalgia</span>
+                <span class="text-[#b3b3b3] text-sm truncate"
+                  >Future Nostalgia</span
+                >
                 <span class="text-[#b3b3b3] text-sm">Jan 18, 2024</span>
                 <span class="text-[#b3b3b3] text-sm text-right">3:13</span>
               </div>
               <!-- Row 15 -->
-              <div class="song-row grid grid-cols-[24px_4fr_3fr_2fr_80px] gap-4 px-4 py-2 items-center group cursor-pointer">
-                <span class="song-number text-[#b3b3b3] text-sm text-center">15</span>
-                <button class="play-btn hidden items-center justify-center text-white"><svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M7.05 3.606l13.49 7.788a.7.7 0 010 1.212L7.05 20.394A.7.7 0 016 19.788V4.212a.7.7 0 011.05-.606z"/></svg></button>
+              <div
+                class="song-row grid grid-cols-[24px_4fr_3fr_2fr_80px] gap-4 px-4 py-2 items-center group cursor-pointer"
+              >
+                <span class="song-number text-[#b3b3b3] text-sm text-center"
+                  >15</span
+                >
+                <button
+                  class="play-btn hidden items-center justify-center text-white"
+                >
+                  <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+                    <path
+                      d="M7.05 3.606l13.49 7.788a.7.7 0 010 1.212L7.05 20.394A.7.7 0 016 19.788V4.212a.7.7 0 011.05-.606z"
+                    />
+                  </svg>
+                </button>
                 <div class="flex items-center gap-3">
-                  <img src="https://i.scdn.co/image/ab67616d00001e02b46f74097655d7f353caab14" class="w-10 h-10 rounded object-cover"/>
-                  <div><p class="text-white text-sm font-medium">Adore You</p><p class="text-[#b3b3b3] text-xs">Harry Styles</p></div>
+                  <img
+                    src="https://i.scdn.co/image/ab67616d00001e02b46f74097655d7f353caab14"
+                    class="w-10 h-10 rounded object-cover"
+                  />
+                  <div>
+                    <p class="text-white text-sm font-medium">Adore You</p>
+                    <p class="text-[#b3b3b3] text-xs">Harry Styles</p>
+                  </div>
                 </div>
                 <span class="text-[#b3b3b3] text-sm truncate">Fine Line</span>
                 <span class="text-[#b3b3b3] text-sm">Jan 15, 2024</span>
                 <span class="text-[#b3b3b3] text-sm text-right">3:27</span>
               </div>
               <!-- Row 16 -->
-              <div class="song-row grid grid-cols-[24px_4fr_3fr_2fr_80px] gap-4 px-4 py-2 items-center group cursor-pointer">
-                <span class="song-number text-[#b3b3b3] text-sm text-center">16</span>
-                <button class="play-btn hidden items-center justify-center text-white"><svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M7.05 3.606l13.49 7.788a.7.7 0 010 1.212L7.05 20.394A.7.7 0 016 19.788V4.212a.7.7 0 011.05-.606z"/></svg></button>
+              <div
+                class="song-row grid grid-cols-[24px_4fr_3fr_2fr_80px] gap-4 px-4 py-2 items-center group cursor-pointer"
+              >
+                <span class="song-number text-[#b3b3b3] text-sm text-center"
+                  >16</span
+                >
+                <button
+                  class="play-btn hidden items-center justify-center text-white"
+                >
+                  <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+                    <path
+                      d="M7.05 3.606l13.49 7.788a.7.7 0 010 1.212L7.05 20.394A.7.7 0 016 19.788V4.212a.7.7 0 011.05-.606z"
+                    />
+                  </svg>
+                </button>
                 <div class="flex items-center gap-3">
-                  <img src="https://i.scdn.co/image/ab67616d00001e02a91c10fe9472d9bd89802e5a" class="w-10 h-10 rounded object-cover"/>
-                  <div><p class="text-white text-sm font-medium">Happier Than Ever</p><p class="text-[#b3b3b3] text-xs">Billie Eilish</p></div>
+                  <img
+                    src="https://i.scdn.co/image/ab67616d00001e02a91c10fe9472d9bd89802e5a"
+                    class="w-10 h-10 rounded object-cover"
+                  />
+                  <div>
+                    <p class="text-white text-sm font-medium">
+                      Happier Than Ever
+                    </p>
+                    <p class="text-[#b3b3b3] text-xs">Billie Eilish</p>
+                  </div>
                 </div>
-                <span class="text-[#b3b3b3] text-sm truncate">Happier Than Ever</span>
+                <span class="text-[#b3b3b3] text-sm truncate"
+                  >Happier Than Ever</span
+                >
                 <span class="text-[#b3b3b3] text-sm">Jan 12, 2024</span>
                 <span class="text-[#b3b3b3] text-sm text-right">4:58</span>
               </div>
               <!-- Row 17 -->
-              <div class="song-row grid grid-cols-[24px_4fr_3fr_2fr_80px] gap-4 px-4 py-2 items-center group cursor-pointer">
-                <span class="song-number text-[#b3b3b3] text-sm text-center">17</span>
-                <button class="play-btn hidden items-center justify-center text-white"><svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M7.05 3.606l13.49 7.788a.7.7 0 010 1.212L7.05 20.394A.7.7 0 016 19.788V4.212a.7.7 0 011.05-.606z"/></svg></button>
+              <div
+                class="song-row grid grid-cols-[24px_4fr_3fr_2fr_80px] gap-4 px-4 py-2 items-center group cursor-pointer"
+              >
+                <span class="song-number text-[#b3b3b3] text-sm text-center"
+                  >17</span
+                >
+                <button
+                  class="play-btn hidden items-center justify-center text-white"
+                >
+                  <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+                    <path
+                      d="M7.05 3.606l13.49 7.788a.7.7 0 010 1.212L7.05 20.394A.7.7 0 016 19.788V4.212a.7.7 0 011.05-.606z"
+                    />
+                  </svg>
+                </button>
                 <div class="flex items-center gap-3">
-                  <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQS8f13qDVlXyziuAcufCfhn-j3byS9QrsNEg&s" class="w-10 h-10 rounded object-cover bg-[#282828]"/>
-                  <div><p class="text-white text-sm font-medium">Cruel Summer</p><p class="text-[#b3b3b3] text-xs">Taylor Swift</p></div>
+                  <img
+                    src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQS8f13qDVlXyziuAcufCfhn-j3byS9QrsNEg&s"
+                    class="w-10 h-10 rounded object-cover bg-[#282828]"
+                  />
+                  <div>
+                    <p class="text-white text-sm font-medium">Cruel Summer</p>
+                    <p class="text-[#b3b3b3] text-xs">Taylor Swift</p>
+                  </div>
                 </div>
                 <span class="text-[#b3b3b3] text-sm truncate">Lover</span>
                 <span class="text-[#b3b3b3] text-sm">Jan 10, 2024</span>
                 <span class="text-[#b3b3b3] text-sm text-right">2:58</span>
               </div>
               <!-- Row 18 -->
-              <div class="song-row grid grid-cols-[24px_4fr_3fr_2fr_80px] gap-4 px-4 py-2 items-center group cursor-pointer">
-                <span class="song-number text-[#b3b3b3] text-sm text-center">18</span>
-                <button class="play-btn hidden items-center justify-center text-white"><svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M7.05 3.606l13.49 7.788a.7.7 0 010 1.212L7.05 20.394A.7.7 0 016 19.788V4.212a.7.7 0 011.05-.606z"/></svg></button>
+              <div
+                class="song-row grid grid-cols-[24px_4fr_3fr_2fr_80px] gap-4 px-4 py-2 items-center group cursor-pointer"
+              >
+                <span class="song-number text-[#b3b3b3] text-sm text-center"
+                  >18</span
+                >
+                <button
+                  class="play-btn hidden items-center justify-center text-white"
+                >
+                  <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+                    <path
+                      d="M7.05 3.606l13.49 7.788a.7.7 0 010 1.212L7.05 20.394A.7.7 0 016 19.788V4.212a.7.7 0 011.05-.606z"
+                    />
+                  </svg>
+                </button>
                 <div class="flex items-center gap-3">
-                  <img src="https://i.pinimg.com/1200x/f0/97/8e/f0978e6881b65393cff70ad3de07e547.jpg" class="w-10 h-10 rounded object-cover"/>
-                  <div><p class="text-white text-sm font-medium">Die For You</p><p class="text-[#b3b3b3] text-xs">The Weeknd</p></div>
+                  <img
+                    src="https://i.pinimg.com/1200x/f0/97/8e/f0978e6881b65393cff70ad3de07e547.jpg"
+                    class="w-10 h-10 rounded object-cover"
+                  />
+                  <div>
+                    <p class="text-white text-sm font-medium">Die For You</p>
+                    <p class="text-[#b3b3b3] text-xs">The Weeknd</p>
+                  </div>
                 </div>
                 <span class="text-[#b3b3b3] text-sm truncate">Starboy</span>
                 <span class="text-[#b3b3b3] text-sm">Jan 7, 2024</span>
                 <span class="text-[#b3b3b3] text-sm text-right">4:20</span>
               </div>
               <!-- Row 19 -->
-              <div class="song-row grid grid-cols-[24px_4fr_3fr_2fr_80px] gap-4 px-4 py-2 items-center group cursor-pointer">
-                <span class="song-number text-[#b3b3b3] text-sm text-center">19</span>
-                <button class="play-btn hidden items-center justify-center text-white"><svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M7.05 3.606l13.49 7.788a.7.7 0 010 1.212L7.05 20.394A.7.7 0 016 19.788V4.212a.7.7 0 011.05-.606z"/></svg></button>
+              <div
+                class="song-row grid grid-cols-[24px_4fr_3fr_2fr_80px] gap-4 px-4 py-2 items-center group cursor-pointer"
+              >
+                <span class="song-number text-[#b3b3b3] text-sm text-center"
+                  >19</span
+                >
+                <button
+                  class="play-btn hidden items-center justify-center text-white"
+                >
+                  <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+                    <path
+                      d="M7.05 3.606l13.49 7.788a.7.7 0 010 1.212L7.05 20.394A.7.7 0 016 19.788V4.212a.7.7 0 011.05-.606z"
+                    />
+                  </svg>
+                </button>
                 <div class="flex items-center gap-3">
-                  <img src="https://i.pinimg.com/736x/4c/6d/da/4c6dda82d21d2ebaa5b253096fcba73e.jpg" class="w-10 h-10 rounded object-cover"/>
-                  <div><p class="text-white text-sm font-medium">Castle on the Hill</p><p class="text-[#b3b3b3] text-xs">Ed Sheeran</p></div>
+                  <img
+                    src="https://i.pinimg.com/736x/4c/6d/da/4c6dda82d21d2ebaa5b253096fcba73e.jpg"
+                    class="w-10 h-10 rounded object-cover"
+                  />
+                  <div>
+                    <p class="text-white text-sm font-medium">
+                      Castle on the Hill
+                    </p>
+                    <p class="text-[#b3b3b3] text-xs">Ed Sheeran</p>
+                  </div>
                 </div>
                 <span class="text-[#b3b3b3] text-sm truncate">÷ (Divide)</span>
                 <span class="text-[#b3b3b3] text-sm">Jan 5, 2024</span>
                 <span class="text-[#b3b3b3] text-sm text-right">4:21</span>
               </div>
               <!-- Row 20 -->
-              <div class="song-row grid grid-cols-[24px_4fr_3fr_2fr_80px] gap-4 px-4 py-2 items-center group cursor-pointer">
-                <span class="song-number text-[#b3b3b3] text-sm text-center">20</span>
-                <button class="play-btn hidden items-center justify-center text-white"><svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M7.05 3.606l13.49 7.788a.7.7 0 010 1.212L7.05 20.394A.7.7 0 016 19.788V4.212a.7.7 0 011.05-.606z"/></svg></button>
+              <div
+                class="song-row grid grid-cols-[24px_4fr_3fr_2fr_80px] gap-4 px-4 py-2 items-center group cursor-pointer"
+              >
+                <span class="song-number text-[#b3b3b3] text-sm text-center"
+                  >20</span
+                >
+                <button
+                  class="play-btn hidden items-center justify-center text-white"
+                >
+                  <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+                    <path
+                      d="M7.05 3.606l13.49 7.788a.7.7 0 010 1.212L7.05 20.394A.7.7 0 016 19.788V4.212a.7.7 0 011.05-.606z"
+                    />
+                  </svg>
+                </button>
                 <div class="flex items-center gap-3">
-                  <img src="https://i.scdn.co/image/ab67616d00001e0249d694203245f241a1bcaa72" class="w-10 h-10 rounded object-cover"/>
-                  <div><p class="text-white text-sm font-medium">Break My Heart</p><p class="text-[#b3b3b3] text-xs">Dua Lipa</p></div>
+                  <img
+                    src="https://i.scdn.co/image/ab67616d00001e0249d694203245f241a1bcaa72"
+                    class="w-10 h-10 rounded object-cover"
+                  />
+                  <div>
+                    <p class="text-white text-sm font-medium">Break My Heart</p>
+                    <p class="text-[#b3b3b3] text-xs">Dua Lipa</p>
+                  </div>
                 </div>
-                <span class="text-[#b3b3b3] text-sm truncate">Future Nostalgia</span>
+                <span class="text-[#b3b3b3] text-sm truncate"
+                  >Future Nostalgia</span
+                >
                 <span class="text-[#b3b3b3] text-sm">Jan 2, 2024</span>
                 <span class="text-[#b3b3b3] text-sm text-right">3:41</span>
               </div>
@@ -945,7 +1364,7 @@
               <!-- Rows -->
               <div class="space-y-1">
                 <div
-                  class="song-row grid grid-cols-[24px_4fr_3fr_2fr_80px] gap-4 px-4 py-2 items-center group cursor-pointer"
+                  class="recent-row grid grid-cols-[24px_4fr_3fr_2fr_80px] gap-4 px-4 py-2 items-center group cursor-pointer"
                 >
                   <span class="song-number text-[#b3b3b3] text-sm text-center"
                     >1</span
@@ -983,7 +1402,7 @@
                 </div>
 
                 <div
-                  class="song-row grid grid-cols-[24px_4fr_3fr_2fr_80px] gap-4 px-4 py-2 items-center group cursor-pointer"
+                  class="recent-row grid grid-cols-[24px_4fr_3fr_2fr_80px] gap-4 px-4 py-2 items-center group cursor-pointer"
                 >
                   <span class="song-number text-[#b3b3b3] text-sm text-center"
                     >2</span
@@ -1019,7 +1438,7 @@
                 </div>
 
                 <div
-                  class="song-row grid grid-cols-[24px_4fr_3fr_2fr_80px] gap-4 px-4 py-2 items-center group cursor-pointer"
+                  class="recent-row grid grid-cols-[24px_4fr_3fr_2fr_80px] gap-4 px-4 py-2 items-center group cursor-pointer"
                 >
                   <span class="song-number text-[#b3b3b3] text-sm text-center"
                     >3</span
@@ -1055,7 +1474,7 @@
                 </div>
 
                 <div
-                  class="song-row grid grid-cols-[24px_4fr_3fr_2fr_80px] gap-4 px-4 py-2 items-center group cursor-pointer"
+                  class="recent-row grid grid-cols-[24px_4fr_3fr_2fr_80px] gap-4 px-4 py-2 items-center group cursor-pointer"
                 >
                   <span class="song-number text-[#b3b3b3] text-sm text-center"
                     >4</span
@@ -1091,7 +1510,7 @@
                 </div>
 
                 <div
-                  class="song-row grid grid-cols-[24px_4fr_3fr_2fr_80px] gap-4 px-4 py-2 items-center group cursor-pointer"
+                  class="recent-row grid grid-cols-[24px_4fr_3fr_2fr_80px] gap-4 px-4 py-2 items-center group cursor-pointer"
                 >
                   <span class="song-number text-[#b3b3b3] text-sm text-center"
                     >5</span
@@ -1316,14 +1735,5 @@
         </button>
       </div>
     </footer>
-
-    <!-- 
-  =============================
-  JS কোড লেখার জায়গা
-  =============================
-  Recommended "Show all" toggle:
-  - #btn-show-all-recommended  → click করলে #recommended-section hide করো, #recommended-full-view show করো
-  - #btn-back-recommended      → click করলে #recommended-full-view hide করো, #recommended-section show করো
-  ==============================
-  --></body>
+  </body>
 </html>

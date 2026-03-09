@@ -26,12 +26,14 @@ const btnShowAllRecommended = document.getElementById(
 const btnBackRecommended = document.getElementById("btn-back-recommended");
 const albumCard = document.querySelectorAll(".album-card");
 const songRow = document.querySelectorAll(".song-row");
+const recentRow = document.querySelectorAll(".recent-row");
 
 let progress = 0;
 let currentSeconds = 0;
 let songCurrentIndex = 0;
 let currentSong;
 let isPlaying = false;
+let activePlaylist = "songs"; // "songs", "albumSongs", "recentlyPlayed"
 
 // play pause toggle
 btn.addEventListener("click", () => {
@@ -66,10 +68,30 @@ function startProgress() {
     if (currentSeconds >= totalSeconds) {
       clearInterval(interval);
       isPlaying = false;
-      playIcon.classList.remove("hidden");
-      pauseIcon.classList.add("hidden");
-      songCurrentIndex = (songCurrentIndex + 1) % songs.length;
-      currentSong = songs[songCurrentIndex];
+
+      // কোন playlist active সেটা দেখো
+      const playlist =
+        activePlaylist === "recentlyPlayed"
+          ? recentlyPlayed
+          : activePlaylist === "albumSongs"
+            ? albumSongs
+            : songs;
+      const isLastSong = songCurrentIndex >= playlist.length - 1;
+
+      if (isLastSong) {
+        // শেষ song, stop করো
+        playIcon.classList.remove("hidden");
+        pauseIcon.classList.add("hidden");
+        currentSeconds = 0;
+        progressBar.value = 0;
+        progressBar.style.setProperty("--progress", "0%");
+        currentTime.textContent = "0:00";
+        return;
+      }
+
+      // পরের song play করো
+      songCurrentIndex += 1;
+      currentSong = playlist[songCurrentIndex];
       updeteNowPlaying();
       pauseIcon.classList.remove("hidden");
       playIcon.classList.add("hidden");
@@ -114,7 +136,7 @@ btnRepeat.addEventListener("click", () => {
   btnRepeat.classList.toggle("text-[#b3b3b3]");
 });
 
-// song rows array - HTML order অনুযায়ী
+// song rows array
 const songs = [
   {
     title: "Blinding Lights",
@@ -238,7 +260,7 @@ const songs = [
   },
 ];
 
-// album cards array - HTML order অনুযায়ী
+// album cards array
 const albumSongs = [
   {
     title: "Starboy",
@@ -264,12 +286,6 @@ const albumSongs = [
     img: "https://i1.sndcdn.com/artworks-5g5F8juYAFi7-0-t500x500.jpg",
     duration: 174,
   },
-  {
-    title: "Daily Mix 3",
-    artist: "Doja Cat, SZA and more",
-    img: "https://i.scdn.co/image/ab67616d00001e0249d694203245f241a1bcaa72",
-    duration: 200,
-  },
 ];
 
 function updeteNowPlaying() {
@@ -287,14 +303,26 @@ function updeteNowPlaying() {
 }
 
 btnNext.addEventListener("click", () => {
-  songCurrentIndex = (songCurrentIndex + 1) % songs.length;
-  currentSong = songs[songCurrentIndex];
+  const playlist =
+    activePlaylist === "recentlyPlayed"
+      ? recentlyPlayed
+      : activePlaylist === "albumSongs"
+        ? albumSongs
+        : songs;
+  songCurrentIndex = (songCurrentIndex + 1) % playlist.length;
+  currentSong = playlist[songCurrentIndex];
   updeteNowPlaying();
 });
 
 btnPrev.addEventListener("click", () => {
-  songCurrentIndex = (songCurrentIndex - 1 + songs.length) % songs.length;
-  currentSong = songs[songCurrentIndex];
+  const playlist =
+    activePlaylist === "recentlyPlayed"
+      ? recentlyPlayed
+      : activePlaylist === "albumSongs"
+        ? albumSongs
+        : songs;
+  songCurrentIndex = (songCurrentIndex - 1 + playlist.length) % playlist.length;
+  currentSong = playlist[songCurrentIndex];
   updeteNowPlaying();
 });
 
@@ -305,6 +333,8 @@ updeteNowPlaying();
 albumCard.forEach((card, index) => {
   card.addEventListener("click", (e) => {
     e.preventDefault();
+    activePlaylist = "albumSongs";
+    songCurrentIndex = index;
     currentSong = albumSongs[index];
     playIcon.classList.add("hidden");
     pauseIcon.classList.remove("hidden");
@@ -317,8 +347,56 @@ albumCard.forEach((card, index) => {
 songRow.forEach((row, index) => {
   row.addEventListener("click", (e) => {
     e.preventDefault();
+    activePlaylist = "songs";
     songCurrentIndex = index % songs.length;
     currentSong = songs[songCurrentIndex];
+    playIcon.classList.add("hidden");
+    pauseIcon.classList.remove("hidden");
+    updeteNowPlaying();
+    startProgress();
+  });
+});
+
+// recently played array
+const recentlyPlayed = [
+  {
+    title: "Blinding Lights",
+    artist: "The Weeknd",
+    img: "https://i.scdn.co/image/ab67616d00001e028863bc11d2aa12b54f5aeb36",
+    duration: 200,
+  },
+  {
+    title: "Shape of You",
+    artist: "Ed Sheeran",
+    img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTA20Aleqxn_MsyK1Ov66D0p6tEMuxd93x29g&s",
+    duration: 234,
+  },
+  {
+    title: "As It Was",
+    artist: "Harry Styles",
+    img: "https://i.scdn.co/image/ab67616d00001e02b46f74097655d7f353caab14",
+    duration: 157,
+  },
+  {
+    title: "Levitating",
+    artist: "Dua Lipa",
+    img: "https://i.scdn.co/image/ab67616d00001e0249d694203245f241a1bcaa72",
+    duration: 203,
+  },
+  {
+    title: "Bad Guy",
+    artist: "Billie Eilish",
+    img: "https://i.scdn.co/image/ab67616d00001e02a91c10fe9472d9bd89802e5a",
+    duration: 194,
+  },
+];
+
+recentRow.forEach((row, index) => {
+  row.addEventListener("click", (e) => {
+    e.preventDefault();
+    activePlaylist = "recentlyPlayed";
+    songCurrentIndex = index;
+    currentSong = recentlyPlayed[index];
     playIcon.classList.add("hidden");
     pauseIcon.classList.remove("hidden");
     updeteNowPlaying();
